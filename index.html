@@ -33,11 +33,7 @@
             --shadow-glow: 0 0 22px rgba(0, 213, 255, 0.22);
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         html, body {
             background-color: var(--bg-primary);
@@ -55,115 +51,41 @@
             padding-bottom: 76px;
         }
 
-        @media (min-width: 768px) {
-            body {
-                padding-bottom: 0;
-            }
-        }
+        @media (min-width: 768px) { body { padding-bottom: 0; } }
 
-        .hidden {
-            display: none !important;
-        }
+        .hidden { display: none !important; }
 
-        .container-max {
-            width: 100%;
-            max-width: 1240px;
-            margin: 0 auto;
-            padding: 0 16px;
-        }
-
-        @media (min-width: 640px) {
-            .container-max {
-                padding: 0 24px;
-            }
-        }
+        .container-max { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+        @media (min-width: 640px) { .container-max { padding: 0 24px; } }
 
         /* Header */
         .site-header {
-            position: sticky;
-            top: 0;
-            z-index: 40;
+            position: sticky; top: 0; z-index: 40;
             background: rgba(3, 11, 32, 0.9);
             backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border-subtle);
         }
-
-        .header-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            min-height: 64px;
-            padding: 8px 0;
-        }
-
-        .brand-mark {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            text-decoration: none;
-            color: var(--white);
-            flex-shrink: 0;
-        }
-
+        .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 8px 0; }
+        .brand-mark { display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; color: var(--white); flex-shrink: 0; }
         .brand-badge {
-            width: 38px;
-            height: 38px;
-            border-radius: 11px;
+            width: 38px; height: 38px; border-radius: 11px;
             background: linear-gradient(135deg, var(--primary-blue), var(--cyan));
-            color: #030B20;
-            font-weight: 900;
-            font-size: 1.05rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            color: #030B20; font-weight: 900; font-size: 1.05rem;
+            display: flex; align-items: center; justify-content: center;
             box-shadow: 0 0 16px rgba(0, 213, 255, 0.3);
         }
+        .brand-title { font-size: 0.98rem; font-weight: 900; letter-spacing: 0.03em; line-height: 1.1; }
+        .brand-sub { font-size: 0.72rem; font-weight: 600; color: var(--cyan); line-height: 1.2; }
 
-        .brand-title {
-            font-size: 0.98rem;
-            font-weight: 900;
-            letter-spacing: 0.03em;
-            line-height: 1.1;
-        }
-
-        .brand-sub {
-            font-size: 0.72rem;
-            font-weight: 600;
-            color: var(--cyan);
-            line-height: 1.2;
-        }
-
-        .desktop-nav {
-            display: none;
-            align-items: center;
-            gap: 6px;
-        }
-
-        @media (min-width: 768px) {
-            .desktop-nav {
-                display: flex;
-            }
-        }
+        .desktop-nav { display: none; align-items: center; gap: 6px; }
+        @media (min-width: 768px) { .desktop-nav { display: flex; } }
 
         .nav-pill {
-            padding: 8px 14px;
-            border-radius: var(--radius-sm);
-            font-size: 0.84rem;
-            font-weight: 700;
-            color: var(--text-secondary);
-            background: transparent;
-            border: 1px solid transparent;
-            cursor: pointer;
-            transition: all 0.2s ease;
+            padding: 8px 14px; border-radius: var(--radius-sm);
+            font-size: 0.84rem; font-weight: 700; color: var(--text-secondary);
+            background: transparent; border: 1px solid transparent; cursor: pointer; transition: all 0.2s ease;
         }
-
-        .nav-pill:hover {
-            color: var(--white);
-            background: rgba(255, 255, 255, 0.05);
-        }
-
+        .nav-pill:hover { color: var(--white); background: rgba(255, 255, 255, 0.05); }
         .nav-pill.active {
             color: var(--white);
             background: linear-gradient(135deg, rgba(8, 124, 255, 0.28), rgba(0, 213, 255, 0.16));
@@ -171,118 +93,41 @@
         }
 
         /* Surfaces & Cards */
-        .surface-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-card);
-        }
-
-        .surface-elevated {
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-        }
+        .surface-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+        .surface-elevated { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
 
         /* Buttons */
         .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            border-radius: var(--radius-md);
-            font-weight: 700;
-            font-size: 0.88rem;
-            padding: 11px 18px;
-            border: none;
-            cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            border-radius: var(--radius-md); font-weight: 700; font-size: 0.88rem;
+            padding: 11px 18px; border: none; cursor: pointer;
             transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
             text-decoration: none;
         }
-
-        .btn:active {
-            transform: scale(0.98);
-        }
-
-        .btn:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--electric-blue), var(--cyan));
-            color: #030B20;
-            font-weight: 800;
-            box-shadow: 0 6px 20px rgba(8, 124, 255, 0.35);
-        }
-
-        .btn-primary:hover:not(:disabled) {
-            box-shadow: 0 8px 26px rgba(0, 213, 255, 0.48);
-        }
-
-        .btn-secondary {
-            background: var(--bg-elevated);
-            color: var(--white);
-            border: 1px solid var(--border-subtle);
-        }
-
-        .btn-secondary:hover:not(:disabled) {
-            border-color: var(--cyan);
-        }
-
-        .btn-ghost {
-            background: transparent;
-            color: var(--text-secondary);
-            border: 1px solid transparent;
-        }
-
-        .btn-ghost:hover:not(:disabled) {
-            color: var(--white);
-            background: rgba(255, 255, 255, 0.06);
-        }
-
-        .btn-sm {
-            padding: 8px 13px;
-            font-size: 0.8rem;
-            border-radius: var(--radius-sm);
-        }
+        .btn:active { transform: scale(0.98); }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+        .btn-primary { background: linear-gradient(135deg, var(--electric-blue), var(--cyan)); color: #030B20; font-weight: 800; box-shadow: 0 6px 20px rgba(8, 124, 255, 0.35); }
+        .btn-primary:hover:not(:disabled) { box-shadow: 0 8px 26px rgba(0, 213, 255, 0.48); }
+        .btn-secondary { background: var(--bg-elevated); color: var(--white); border: 1px solid var(--border-subtle); }
+        .btn-secondary:hover:not(:disabled) { border-color: var(--cyan); }
+        .btn-ghost { background: transparent; color: var(--text-secondary); border: 1px solid transparent; }
+        .btn-ghost:hover:not(:disabled) { color: var(--white); background: rgba(255, 255, 255, 0.06); }
+        .btn-sm { padding: 8px 13px; font-size: 0.8rem; border-radius: var(--radius-sm); }
 
         /* Inputs */
         .input-field, .select-field, .textarea-field {
-            width: 100%;
-            background: var(--bg-secondary);
-            color: var(--white);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-sm);
-            padding: 11px 13px;
-            font-size: 0.9rem;
-            font-family: inherit;
+            width: 100%; background: var(--bg-secondary); color: var(--white);
+            border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
+            padding: 11px 13px; font-size: 0.9rem; font-family: inherit;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
+        .input-field:focus, .select-field:focus, .textarea-field:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 213, 255, 0.14); }
+        .input-field::placeholder, .textarea-field::placeholder { color: var(--text-muted); }
+        .field-label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; }
 
-        .input-field:focus, .select-field:focus, .textarea-field:focus {
-            outline: none;
-            border-color: var(--cyan);
-            box-shadow: 0 0 0 3px rgba(0, 213, 255, 0.14);
-        }
-
-        .input-field::placeholder, .textarea-field::placeholder {
-            color: var(--text-muted);
-        }
-
-        .field-label {
-            display: block;
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--text-secondary);
-            margin-bottom: 6px;
-        }
-
-        /* Hero Section */
+        /* Hero */
         .hero-banner {
-            margin-top: 16px;
-            border-radius: var(--radius-xl);
+            margin-top: 16px; border-radius: var(--radius-xl);
             background:
                 radial-gradient(circle at 85% 20%, rgba(0, 213, 255, 0.24), transparent 48%),
                 radial-gradient(circle at 15% 85%, rgba(8, 124, 255, 0.34), transparent 55%),
@@ -291,409 +136,130 @@
             box-shadow: var(--shadow-glow);
             padding: 24px 20px;
         }
+        @media (min-width: 768px) { .hero-banner { padding: 32px 32px; margin-top: 20px; } }
 
-        @media (min-width: 768px) {
-            .hero-banner {
-                padding: 32px 32px;
-                margin-top: 20px;
-            }
-        }
-
-        /* Search Bar */
-        .search-wrap {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-
+        /* Search */
+        .search-wrap { position: relative; display: flex; align-items: center; }
         .search-input {
-            width: 100%;
-            background: var(--bg-secondary);
-            color: var(--white);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            padding: 11px 74px 11px 40px;
-            font-size: 0.9rem;
+            width: 100%; background: var(--bg-secondary); color: var(--white);
+            border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+            padding: 11px 74px 11px 40px; font-size: 0.9rem;
         }
-
-        .search-input:focus {
-            outline: none;
-            border-color: var(--cyan);
-            box-shadow: 0 0 0 3px rgba(0, 213, 255, 0.14);
-        }
-
-        .search-icon-left {
-            position: absolute;
-            left: 13px;
-            color: var(--text-muted);
-            pointer-events: none;
-        }
-
+        .search-input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 213, 255, 0.14); }
+        .search-icon-left { position: absolute; left: 13px; color: var(--text-muted); pointer-events: none; }
         .search-clear-btn {
-            position: absolute;
-            right: 8px;
-            background: rgba(255, 255, 255, 0.08);
-            color: var(--text-secondary);
-            border: none;
-            border-radius: 8px;
-            padding: 5px 9px;
-            font-size: 0.74rem;
-            font-weight: 700;
-            cursor: pointer;
+            position: absolute; right: 8px; background: rgba(255, 255, 255, 0.08); color: var(--text-secondary);
+            border: none; border-radius: 8px; padding: 5px 9px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
         }
-
-        .search-clear-btn:hover {
-            color: var(--white);
-            background: rgba(255, 255, 255, 0.14);
-        }
+        .search-clear-btn:hover { color: var(--white); background: rgba(255, 255, 255, 0.14); }
 
         /* Category Strip */
-        .category-strip {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding-bottom: 6px;
-            scrollbar-width: thin;
-            scrollbar-color: rgba(0, 213, 255, 0.3) transparent;
-        }
-
+        .category-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; scrollbar-color: rgba(0, 213, 255, 0.3) transparent; }
         .cat-chip {
-            flex-shrink: 0;
-            padding: 8px 15px;
-            border-radius: 999px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            background: var(--bg-card);
-            color: var(--text-secondary);
-            border: 1px solid var(--border-subtle);
-            cursor: pointer;
-            transition: all 0.18s ease;
+            flex-shrink: 0; padding: 8px 15px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+            background: var(--bg-card); color: var(--text-secondary); border: 1px solid var(--border-subtle);
+            cursor: pointer; transition: all 0.18s ease;
         }
+        .cat-chip:hover { color: var(--white); border-color: rgba(0, 213, 255, 0.45); }
+        .cat-chip.active { background: linear-gradient(135deg, var(--primary-blue), var(--cyan)); color: #030B20; border-color: transparent; font-weight: 800; }
 
-        .cat-chip:hover {
-            color: var(--white);
-            border-color: rgba(0, 213, 255, 0.45);
-        }
-
-        .cat-chip.active {
-            background: linear-gradient(135deg, var(--primary-blue), var(--cyan));
-            color: #030B20;
-            border-color: transparent;
-            font-weight: 800;
-        }
-
-        /* Product Grid: 2 per row on mobile, 3-4 on larger screens */
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-        }
-
-        @media (min-width: 640px) {
-            .product-grid {
-                gap: 16px;
-            }
-        }
-
-        @media (min-width: 1024px) {
-            .product-grid {
-                grid-template-columns: repeat(4, minmax(0, 1fr));
-                gap: 20px;
-            }
-        }
+        /* Product Grid */
+        .product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        @media (min-width: 640px) { .product-grid { gap: 16px; } }
+        @media (min-width: 1024px) { .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } }
 
         .product-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
+            background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
+            overflow: hidden; display: flex; flex-direction: column;
             transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
-
-        .product-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(0, 213, 255, 0.45);
-            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
-        }
-
-        .product-img-wrap {
-            position: relative;
-            aspect-ratio: 4 / 3;
-            background: var(--bg-secondary);
-            overflow: hidden;
-            cursor: pointer;
-        }
-
-        .product-img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
+        .product-card:hover { transform: translateY(-3px); border-color: rgba(0, 213, 255, 0.45); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42); }
+        .product-img-wrap { position: relative; aspect-ratio: 4 / 3; background: var(--bg-secondary); overflow: hidden; cursor: pointer; }
+        .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .discount-badge {
-            position: absolute;
-            top: 8px;
-            left: 8px;
+            position: absolute; top: 8px; left: 8px;
             background: linear-gradient(135deg, var(--electric-blue), var(--cyan));
-            color: #030B20;
-            font-size: 0.68rem;
-            font-weight: 900;
-            padding: 3px 8px;
-            border-radius: 999px;
+            color: #030B20; font-size: 0.68rem; font-weight: 900; padding: 3px 8px; border-radius: 999px;
         }
 
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            padding: 3px 9px;
-            border-radius: 999px;
-            font-size: 0.72rem;
-            font-weight: 800;
-        }
-
-        .badge-blue {
-            background: rgba(8, 124, 255, 0.18);
-            color: var(--cyan);
-            border: 1px solid rgba(0, 213, 255, 0.35);
-        }
-
-        .badge-green {
-            background: rgba(16, 185, 129, 0.16);
-            color: #34D399;
-            border: 1px solid rgba(16, 185, 129, 0.35);
-        }
-
-        .badge-amber {
-            background: rgba(245, 158, 11, 0.16);
-            color: #FBBF24;
-            border: 1px solid rgba(245, 158, 11, 0.35);
-        }
-
-        .badge-red {
-            background: rgba(239, 68, 68, 0.16);
-            color: #F87171;
-            border: 1px solid rgba(239, 68, 68, 0.35);
-        }
+        .badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+        .badge-blue { background: rgba(8, 124, 255, 0.18); color: var(--cyan); border: 1px solid rgba(0, 213, 255, 0.35); }
+        .badge-green { background: rgba(16, 185, 129, 0.16); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.35); }
+        .badge-amber { background: rgba(245, 158, 11, 0.16); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.35); }
+        .badge-red { background: rgba(239, 68, 68, 0.16); color: #F87171; border: 1px solid rgba(239, 68, 68, 0.35); }
 
         /* Skeletons */
-        .skeleton {
-            background: linear-gradient(90deg, var(--bg-secondary) 25%, #122852 50%, var(--bg-secondary) 75%);
-            background-size: 200% 100%;
-            animation: shimmer 1.35s infinite;
-            border-radius: var(--radius-md);
-        }
+        .skeleton { background: linear-gradient(90deg, var(--bg-secondary) 25%, #122852 50%, var(--bg-secondary) 75%); background-size: 200% 100%; animation: shimmer 1.35s infinite; border-radius: var(--radius-md); }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-        @keyframes shimmer {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
-        }
-
-        /* Order Progress Stepper */
-        .stepper-track {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 6px;
-            margin-top: 12px;
-            padding-top: 12px;
-            border-top: 1px solid var(--border-subtle);
-            overflow-x: auto;
-        }
-
-        .stepper-step {
-            flex: 1;
-            min-width: 66px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: 5px;
-        }
-
+        /* Order Stepper */
+        .stepper-track { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-subtle); overflow-x: auto; }
+        .stepper-step { flex: 1; min-width: 66px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px; }
         .stepper-dot {
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            font-size: 0.7rem;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--bg-secondary);
-            color: var(--text-muted);
-            border: 1px solid var(--border-subtle);
+            width: 22px; height: 22px; border-radius: 50%; font-size: 0.7rem; font-weight: 800;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--bg-secondary); color: var(--text-muted); border: 1px solid var(--border-subtle);
         }
+        .stepper-step.done .stepper-dot { background: var(--success); color: #030B20; border-color: var(--success); }
+        .stepper-step.current .stepper-dot { background: linear-gradient(135deg, var(--electric-blue), var(--cyan)); color: #030B20; border-color: var(--cyan); box-shadow: 0 0 12px rgba(0, 213, 255, 0.45); }
+        .stepper-label { font-size: 0.68rem; font-weight: 700; color: var(--text-muted); line-height: 1.2; }
+        .stepper-step.done .stepper-label, .stepper-step.current .stepper-label { color: var(--white); }
 
-        .stepper-step.done .stepper-dot {
-            background: var(--success);
-            color: #030B20;
-            border-color: var(--success);
-        }
-
-        .stepper-step.current .stepper-dot {
-            background: linear-gradient(135deg, var(--electric-blue), var(--cyan));
-            color: #030B20;
-            border-color: var(--cyan);
-            box-shadow: 0 0 12px rgba(0, 213, 255, 0.45);
-        }
-
-        .stepper-label {
-            font-size: 0.68rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            line-height: 1.2;
-        }
-
-        .stepper-step.done .stepper-label,
-        .stepper-step.current .stepper-label {
-            color: var(--white);
-        }
-
-        /* Mobile Bottom Navigation (4 Sections) */
+        /* Mobile Bottom Nav */
         .mobile-bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            z-index: 40;
-            height: 64px;
-            background: rgba(7, 21, 47, 0.96);
-            backdrop-filter: blur(14px);
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; height: 64px;
+            background: rgba(7, 21, 47, 0.96); backdrop-filter: blur(14px);
             border-top: 1px solid var(--border-subtle);
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            display: grid; grid-template-columns: repeat(4, 1fr);
         }
-
-        @media (min-width: 768px) {
-            .mobile-bottom-nav {
-                display: none;
-            }
-        }
-
+        @media (min-width: 768px) { .mobile-bottom-nav { display: none; } }
         .bottom-nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 3px;
-            background: transparent;
-            border: none;
-            color: var(--text-secondary);
-            font-size: 0.7rem;
-            font-weight: 700;
-            cursor: pointer;
-            position: relative;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+            background: transparent; border: none; color: var(--text-secondary);
+            font-size: 0.7rem; font-weight: 700; cursor: pointer; position: relative;
         }
-
-        .bottom-nav-item.active {
-            color: var(--cyan);
-        }
-
+        .bottom-nav-item.active { color: var(--cyan); }
         .bottom-nav-item.active::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            width: 28px;
-            height: 3px;
-            border-radius: 0 0 6px 6px;
-            background: linear-gradient(90deg, var(--primary-blue), var(--cyan));
+            content: ""; position: absolute; top: 0; width: 28px; height: 3px;
+            border-radius: 0 0 6px 6px; background: linear-gradient(90deg, var(--primary-blue), var(--cyan));
         }
 
         /* Modals */
         .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 60;
-            background: rgba(2, 6, 18, 0.78);
-            backdrop-filter: blur(6px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            overflow-y: auto;
+            position: fixed; inset: 0; z-index: 60; background: rgba(2, 6, 18, 0.78);
+            backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center;
+            padding: 16px; overflow-y: auto;
         }
-
         .modal-panel {
-            width: 100%;
-            max-width: 560px;
-            max-height: 90vh;
-            overflow-y: auto;
-            background: var(--bg-card);
-            border: 1px solid rgba(0, 213, 255, 0.3);
-            border-radius: var(--radius-xl);
-            padding: 20px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+            background: var(--bg-card); border: 1px solid rgba(0, 213, 255, 0.3);
+            border-radius: var(--radius-xl); padding: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
         }
+        @media (min-width: 640px) { .modal-panel { padding: 24px; } }
+        .modal-panel-lg { max-width: 760px; }
 
-        @media (min-width: 640px) {
-            .modal-panel {
-                padding: 24px;
-            }
-        }
-
-        .modal-panel-lg {
-            max-width: 760px;
-        }
-
-        /* Toast Notifications */
-        #toast-container {
-            position: fixed;
-            top: 74px;
-            right: 16px;
-            z-index: 80;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            max-width: 360px;
-            pointer-events: none;
-        }
-
+        /* Toasts */
+        #toast-container { position: fixed; top: 74px; right: 16px; z-index: 80; display: flex; flex-direction: column; gap: 8px; max-width: 360px; pointer-events: none; }
         .toast-item {
-            pointer-events: auto;
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-glow);
-            color: var(--white);
-            border-radius: var(--radius-md);
-            padding: 12px 14px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
+            pointer-events: auto; background: var(--bg-elevated); border: 1px solid var(--border-glow); color: var(--white);
+            border-radius: var(--radius-md); padding: 12px 14px; font-size: 0.82rem; font-weight: 600;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5); display: flex; align-items: flex-start; gap: 10px;
         }
 
         /* Progress Bar */
-        .progress-bar-wrap {
-            width: 100%;
-            height: 8px;
-            background: var(--bg-secondary);
-            border-radius: 999px;
-            overflow: hidden;
-            border: 1px solid var(--border-subtle);
-        }
-
-        .progress-bar-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, var(--primary-blue), var(--cyan));
-            transition: width 0.25s ease;
-        }
+        .progress-bar-wrap { width: 100%; height: 8px; background: var(--bg-secondary); border-radius: 999px; overflow: hidden; border: 1px solid var(--border-subtle); }
+        .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary-blue), var(--cyan)); transition: width 0.25s ease; }
     </style>
 </head>
 <body>
-    <!-- Offline / Connection Banner -->
+    <!-- Offline Banner -->
     <div id="network-banner" class="hidden" style="background: #7F1D1D; color: #FECACA; font-size: 0.8rem; font-weight: 700; text-align: center; padding: 7px 14px;">
         You appear to be offline. Some live updates and uploads may fail until connection is restored.
     </div>
 
-    <!-- Custom Toast Container -->
     <div id="toast-container" aria-live="polite"></div>
 
-    <!-- Top Header -->
+    <!-- Header -->
     <header class="site-header">
         <div class="container-max header-inner">
             <a href="#home" class="brand-mark" onclick="event.preventDefault(); navigateSection('home');">
@@ -704,7 +270,6 @@
                 </div>
             </a>
 
-            <!-- Desktop Navigation -->
             <nav class="desktop-nav" aria-label="Primary navigation">
                 <button class="nav-pill active" data-nav="home" onclick="navigateSection('home')">Home</button>
                 <button class="nav-pill" data-nav="progress" onclick="navigateSection('progress')">Progress</button>
@@ -712,7 +277,6 @@
                 <button class="nav-pill" data-nav="contact" onclick="navigateSection('contact')">Contact</button>
             </nav>
 
-            <!-- Header Actions -->
             <div style="display: flex; align-items: center; gap: 8px;">
                 <button id="header-notif-btn" onclick="openNotificationsModal()" class="btn btn-ghost btn-sm hidden" aria-label="Notifications" style="position: relative;">
                     <i data-lucide="bell" style="width: 18px; height: 18px;"></i>
@@ -721,7 +285,7 @@
 
                 <div id="header-guest-auth">
                     <button onclick="openAuthModal()" class="btn btn-secondary btn-sm">
-                        <i data-lucide="phone" style="width: 14px; height: 14px; color: var(--cyan);"></i>
+                        <i data-lucide="user" style="width: 14px; height: 14px; color: var(--cyan);"></i>
                         <span>Sign In</span>
                     </button>
                 </div>
@@ -739,13 +303,9 @@
         </div>
     </header>
 
-    <!-- Main Container -->
     <main style="flex: 1;">
-        <!-- ==================================================================
-             SECTION 1: HOME (MARKETPLACE)
-             ================================================================== -->
+        <!-- SECTION 1: HOME -->
         <section id="view-home" class="container-max">
-            <!-- Hero Section -->
             <div class="hero-banner">
                 <div style="max-width: 680px;">
                     <span class="badge badge-blue" style="margin-bottom: 10px;">TIJARA STORE — JIMMA</span>
@@ -767,7 +327,6 @@
                 </div>
             </div>
 
-            <!-- Incomplete Checkout Resume Banner -->
             <div id="incomplete-checkout-card" class="hidden surface-elevated" style="margin-top: 14px; padding: 14px 16px; border-color: rgba(0, 213, 255, 0.45); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
                 <div>
                     <div style="font-size: 0.72rem; font-weight: 800; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.04em;">Unfinished Order Saved</div>
@@ -780,27 +339,17 @@
                 </div>
             </div>
 
-            <!-- Search & Sort Controls -->
             <div id="products-anchor" style="margin-top: 20px; display: grid; grid-template-columns: 1fr; gap: 12px;">
                 <div style="display: grid; grid-template-columns: 1fr; gap: 10px;">
                     <div class="search-wrap">
                         <i data-lucide="search" class="search-icon-left" style="width: 17px; height: 17px;"></i>
-                        <input
-                            type="search"
-                            id="search-input"
-                            class="search-input"
-                            placeholder="Search products by name, category, description or keyword..."
-                            oninput="handleSearchInput(this.value)"
-                            aria-label="Search products"
-                        />
+                        <input type="search" id="search-input" class="search-input" placeholder="Search products by name, category, description or keyword..." oninput="handleSearchInput(this.value)" aria-label="Search products" />
                         <button id="clear-search-btn" type="button" class="search-clear-btn hidden" onclick="clearSearchQuery()">Clear</button>
                     </div>
                 </div>
 
-                <!-- Categories Horizontal Strip -->
                 <div id="category-strip" class="category-strip" role="tablist" aria-label="Product categories"></div>
 
-                <!-- Section Title & Sort Dropdown -->
                 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px;">
                     <div>
                         <h2 id="catalog-heading" style="font-size: 1.2rem; font-weight: 800;">Featured Products</h2>
@@ -818,42 +367,38 @@
                 </div>
             </div>
 
-            <!-- Product Grid -->
             <div id="product-grid" class="product-grid" style="margin-top: 14px;"></div>
         </section>
 
-        <!-- ==================================================================
-             SECTION 2: PROGRESS PAGE
-             ================================================================== -->
+        <!-- SECTION 2: PROGRESS -->
         <section id="view-progress" class="container-max hidden" style="padding-top: 22px;">
             <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px;">
                 <div>
                     <h1 style="font-size: 1.45rem; font-weight: 900;">Order & Selling Progress</h1>
                     <p style="font-size: 0.84rem; color: var(--text-secondary);">Track your orders and selling offers in real time.</p>
                 </div>
-
                 <div style="display: flex; gap: 8px;">
                     <button id="ptab-orders" class="cat-chip active" onclick="switchProgressTab('orders')">My Orders</button>
                     <button id="ptab-offers" class="cat-chip" onclick="switchProgressTab('offers')">My Selling Offers</button>
                 </div>
             </div>
 
-            <!-- Unauthenticated Prompt -->
             <div id="progress-auth-prompt" class="surface-card hidden" style="padding: 28px 20px; text-align: center; margin-bottom: 18px;">
                 <i data-lucide="lock" style="width: 34px; height: 34px; color: var(--cyan); margin: 0 auto 10px;"></i>
                 <h2 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 6px;">Sign In to View Your Progress</h2>
                 <p style="font-size: 0.84rem; color: var(--text-secondary); max-width: 420px; margin: 0 auto 16px;">
-                    Verify your phone number to view your personal orders, live delivery progress, and selling submissions.
+                    Log in with your phone number and password to view your orders, live delivery progress, and selling submissions.
                 </p>
-                <button onclick="openAuthModal({ type: 'view_progress' })" class="btn btn-primary">Verify Phone Number</button>
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+                    <button onclick="openAuthModal({ type: 'view_progress' }, 'login')" class="btn btn-primary">Log In</button>
+                    <button onclick="openAuthModal({ type: 'view_progress' }, 'signup')" class="btn btn-secondary">Create Account</button>
+                </div>
             </div>
 
-            <!-- My Orders Tab -->
             <div id="progress-orders-panel" class="hidden">
                 <div id="orders-list" style="display: flex; flex-direction: column; gap: 14px;"></div>
             </div>
 
-            <!-- My Selling Offers Tab -->
             <div id="progress-offers-panel" class="hidden">
                 <div class="surface-elevated" style="padding: 14px 16px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
                     <div>
@@ -866,19 +411,13 @@
             </div>
         </section>
 
-        <!-- ==================================================================
-             SECTION 3: SELL PAGE
-             ================================================================== -->
+        <!-- SECTION 3: SELL -->
         <section id="view-sell" class="container-max hidden" style="padding-top: 22px;">
             <div class="hero-banner" style="margin-top: 0; margin-bottom: 20px;">
                 <div style="max-width: 660px;">
                     <span class="badge badge-blue" style="margin-bottom: 10px;">SELL IN JIMMA</span>
-                    <h1 style="font-size: clamp(1.5rem, 3.6vw, 2.2rem); font-weight: 900; margin-bottom: 8px;">
-                        Want to Sell Something?
-                    </h1>
-                    <p style="font-size: 0.94rem; color: var(--text-secondary); margin-bottom: 18px;">
-                        Let Tijara Store help you sell your products in Jimma.
-                    </p>
+                    <h1 style="font-size: clamp(1.5rem, 3.6vw, 2.2rem); font-weight: 900; margin-bottom: 8px;">Want to Sell Something?</h1>
+                    <p style="font-size: 0.94rem; color: var(--text-secondary); margin-bottom: 18px;">Let Tijara Store help you sell your products in Jimma.</p>
                     <button type="button" onclick="handleStartSellingClick()" class="btn btn-primary">
                         <span>SUBMIT YOUR PRODUCT</span>
                         <i data-lucide="plus-circle" style="width: 17px; height: 17px;"></i>
@@ -886,7 +425,6 @@
                 </div>
             </div>
 
-            <!-- How Selling Works -->
             <div class="surface-card" style="padding: 18px; margin-bottom: 20px;">
                 <h2 style="font-size: 1rem; font-weight: 800; margin-bottom: 10px; color: var(--cyan);">How Tijara Store Selling Works</h2>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; font-size: 0.82rem; color: var(--text-secondary);">
@@ -905,7 +443,6 @@
                 </div>
             </div>
 
-            <!-- Selling Submission Form -->
             <div id="sell-form-card" class="surface-card hidden" style="padding: 20px;">
                 <h2 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 14px;">Product Selling Submission Form</h2>
                 <form id="selling-submission-form" onsubmit="submitSellingOffer(event)" style="display: flex; flex-direction: column; gap: 14px;">
@@ -914,7 +451,6 @@
                             <label class="field-label" for="sell-product-name">1. Product Name *</label>
                             <input type="text" id="sell-product-name" class="input-field" required maxlength="120" placeholder="e.g., Samsung Galaxy A54 128GB" />
                         </div>
-
                         <div>
                             <label class="field-label" for="sell-category">2. Category *</label>
                             <select id="sell-category" class="select-field" required>
@@ -939,7 +475,6 @@
                             <label class="field-label" for="sell-expected-price">4. Expected Selling Price (ETB) *</label>
                             <input type="number" id="sell-expected-price" class="input-field" required min="1" step="any" placeholder="e.g., 15000" />
                         </div>
-
                         <div>
                             <label class="field-label" for="sell-condition">5. Product Condition *</label>
                             <select id="sell-condition" class="select-field" required>
@@ -947,7 +482,6 @@
                                 <option value="Used">Used</option>
                             </select>
                         </div>
-
                         <div>
                             <label class="field-label" for="sell-phone">7. Seller Phone Number *</label>
                             <input type="tel" id="sell-phone" class="input-field" required placeholder="+2519XXXXXXXX or 09XXXXXXXX" />
@@ -982,7 +516,6 @@
                 </form>
             </div>
 
-            <!-- Selling Confirmation Card -->
             <div id="sell-confirmation-card" class="surface-card hidden" style="padding: 24px; text-align: center;">
                 <div style="width: 52px; height: 52px; border-radius: 50%; background: rgba(0, 213, 255, 0.15); color: var(--cyan); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
                     <i data-lucide="check-circle" style="width: 28px; height: 28px;"></i>
@@ -1001,9 +534,7 @@
             </div>
         </section>
 
-        <!-- ==================================================================
-             SECTION 4: CONTACT PAGE
-             ================================================================== -->
+        <!-- SECTION 4: CONTACT -->
         <section id="view-contact" class="container-max hidden" style="padding-top: 22px;">
             <div class="surface-card" style="padding: 24px; max-width: 680px; margin: 0 auto;">
                 <span class="badge badge-blue" style="margin-bottom: 10px;">JIMMA, ETHIOPIA</span>
@@ -1057,9 +588,7 @@
                                 <div style="font-size: 0.92rem; font-weight: 700;">Tijara.com.et</div>
                             </div>
                         </div>
-                        <a href="https://Tijara.com.et" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-                            Visit Website
-                        </a>
+                        <a href="https://Tijara.com.et" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Visit Website</a>
                     </div>
                 </div>
             </div>
@@ -1074,18 +603,16 @@
                 <div style="font-size: 0.8rem; color: var(--text-secondary);">Shop Smart. Live Better.</div>
             </div>
             <div style="display: flex; gap: 16px; font-size: 0.82rem; font-weight: 700; color: var(--text-secondary);">
-                <button onclick="navigateSection('home')" class="btn-ghost" style="padding: 4px 6px;">Home</button>
-                <button onclick="navigateSection('progress')" class="btn-ghost" style="padding: 4px 6px;">Progress</button>
-                <button onclick="navigateSection('sell')" class="btn-ghost" style="padding: 4px 6px;">Sell</button>
-                <button onclick="navigateSection('contact')" class="btn-ghost" style="padding: 4px 6px;">Contact</button>
+                <button onclick="navigateSection('home')" class="btn-ghost" style="padding: 4px 6px; cursor: pointer;">Home</button>
+                <button onclick="navigateSection('progress')" class="btn-ghost" style="padding: 4px 6px; cursor: pointer;">Progress</button>
+                <button onclick="navigateSection('sell')" class="btn-ghost" style="padding: 4px 6px; cursor: pointer;">Sell</button>
+                <button onclick="navigateSection('contact')" class="btn-ghost" style="padding: 4px 6px; cursor: pointer;">Contact</button>
             </div>
-            <div style="font-size: 0.78rem; color: var(--text-muted);">
-                &copy; 2026 TIJARA STORE. Jimma, Ethiopia.
-            </div>
+            <div style="font-size: 0.78rem; color: var(--text-muted);">&copy; 2026 TIJARA STORE. Jimma, Ethiopia.</div>
         </div>
     </footer>
 
-    <!-- Mobile Bottom Navigation (4 Sections) -->
+    <!-- Mobile Bottom Navigation -->
     <nav class="mobile-bottom-nav" aria-label="Primary mobile navigation">
         <button class="bottom-nav-item active" data-nav="home" onclick="navigateSection('home')">
             <i data-lucide="home" style="width: 20px; height: 20px;"></i>
@@ -1105,9 +632,7 @@
         </button>
     </nav>
 
-    <!-- ==================================================================
-         MODAL 1: PRODUCT DETAILS MODAL
-         ================================================================== -->
+    <!-- MODAL 1: PRODUCT DETAILS -->
     <div id="product-details-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
         <div class="modal-panel modal-panel-lg">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
@@ -1118,7 +643,6 @@
             </div>
 
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px;">
-                <!-- Image Gallery -->
                 <div>
                     <div style="aspect-ratio: 4 / 3; border-radius: var(--radius-md); overflow: hidden; background: var(--bg-primary); border: 1px solid var(--border-subtle); margin-bottom: 10px;">
                         <img id="detail-main-image" src="" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
@@ -1126,7 +650,6 @@
                     <div id="detail-thumbnails" style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;"></div>
                 </div>
 
-                <!-- Product Info -->
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <h2 id="detail-title" style="font-size: 1.3rem; font-weight: 900; line-height: 1.25;"></h2>
 
@@ -1155,80 +678,54 @@
                         </div>
                     </div>
 
-                    <button id="detail-order-now-btn" class="btn btn-primary" style="margin-top: 6px; padding: 13px 20px;">
-                        ORDER NOW
-                    </button>
+                    <button id="detail-order-now-btn" class="btn btn-primary" style="margin-top: 6px; padding: 13px 20px;">ORDER NOW</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ==================================================================
-         MODAL 2: PHONE NUMBER OTP AUTHENTICATION MODAL
-         ================================================================== -->
+    <!-- MODAL 2: LOGIN / SIGN UP (name + phone + password, no OTP) -->
     <div id="auth-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
         <div class="modal-panel" style="max-width: 440px;">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
                 <div>
-                    <h2 id="auth-modal-title" style="font-size: 1.15rem; font-weight: 900;">Phone Verification</h2>
-                    <p style="font-size: 0.78rem; color: var(--text-secondary);">Sign in or register with your full name and phone OTP.</p>
+                    <h2 id="auth-modal-title" style="font-size: 1.15rem; font-weight: 900;">Welcome to Tijara</h2>
+                    <p style="font-size: 0.78rem; color: var(--text-secondary);">Use your phone number and a password.</p>
                 </div>
-                <button onclick="closeAuthModal()" class="btn btn-ghost btn-sm" aria-label="Close authentication modal">
+                <button onclick="closeAuthModal()" class="btn btn-ghost btn-sm" aria-label="Close">
                     <i data-lucide="x" style="width: 18px; height: 18px;"></i>
                 </button>
             </div>
 
-            <!-- Step A: Name & Phone Input -->
-            <form id="otp-send-form" onsubmit="sendPhoneOtpCode(event)" style="display: flex; flex-direction: column; gap: 12px;">
-                <div>
+            <div style="display: flex; gap: 8px; margin-bottom: 14px;">
+                <button type="button" id="auth-tab-login" class="cat-chip active" onclick="setAuthMode('login')">Log In</button>
+                <button type="button" id="auth-tab-signup" class="cat-chip" onclick="setAuthMode('signup')">Sign Up</button>
+            </div>
+
+            <form id="auth-form" onsubmit="submitAuthForm(event)" style="display: flex; flex-direction: column; gap: 12px;">
+                <div id="auth-name-wrap" class="hidden">
                     <label class="field-label" for="auth-fullname">Full Name *</label>
-                    <input type="text" id="auth-fullname" class="input-field" required maxlength="100" placeholder="Enter your full name" />
+                    <input type="text" id="auth-fullname" class="input-field" maxlength="100" autocomplete="name" placeholder="Enter your full name" />
                 </div>
 
                 <div>
                     <label class="field-label" for="auth-phone">Phone Number *</label>
-                    <input type="tel" id="auth-phone" class="input-field" required placeholder="+2519XXXXXXXX or 09XXXXXXXX" />
-                    <p style="font-size: 0.72rem; color: var(--text-muted); margin-top: 4px;">
-                        Ethiopian numbers like 09XXXXXXXX will be formatted as +2519XXXXXXXX for Firebase OTP.
-                    </p>
-                </div>
-
-                <div id="recaptcha-container" style="margin: 4px 0;"></div>
-
-                <div id="auth-error-msg" class="hidden" style="background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #FCA5A5; border-radius: 10px; padding: 10px 12px; font-size: 0.78rem; font-weight: 600;"></div>
-
-                <button type="submit" id="send-otp-btn" class="btn btn-primary">
-                    Send OTP Code
-                </button>
-            </form>
-
-            <!-- Step B: OTP Code Verification -->
-            <form id="otp-verify-form" class="hidden" onsubmit="verifyPhoneOtpCode(event)" style="display: flex; flex-direction: column; gap: 12px;">
-                <div class="surface-elevated" style="padding: 10px 12px; font-size: 0.8rem; color: var(--text-secondary);">
-                    OTP sent to <strong id="otp-sent-phone-display" style="color: var(--cyan);"></strong>
+                    <input type="tel" id="auth-phone" class="input-field" required autocomplete="tel" placeholder="09XXXXXXXX or +2519XXXXXXXX" />
                 </div>
 
                 <div>
-                    <label class="field-label" for="auth-otp-code">6-Digit Verification Code *</label>
-                    <input type="text" id="auth-otp-code" class="input-field" required pattern="[0-9]{6}" maxlength="6" inputmode="numeric" placeholder="123456" />
+                    <label class="field-label" for="auth-password">Password *</label>
+                    <input type="password" id="auth-password" class="input-field" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters" />
                 </div>
 
-                <div id="otp-verify-error-msg" class="hidden" style="background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #FCA5A5; border-radius: 10px; padding: 10px 12px; font-size: 0.78rem; font-weight: 600;"></div>
+                <div id="auth-error-msg" class="hidden" style="background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #FCA5A5; border-radius: 10px; padding: 10px 12px; font-size: 0.78rem; font-weight: 600;"></div>
 
-                <button type="submit" id="verify-otp-btn" class="btn btn-primary">
-                    Verify & Continue
-                </button>
-
-                <button type="button" onclick="backToPhoneStep()" class="btn btn-ghost btn-sm">
-                    Change Phone Number
-                </button>
+                <button type="submit" id="auth-submit-btn" class="btn btn-primary">Log In</button>
             </form>
         </div>
     </div>
 
-    <!-- ==================================================================
-         MODAL 3: MULTI-STEP CHECKOUT & ORDER SUCCESS MODAL
-         ================================================================== -->
+    <!-- MODAL 3: CHECKOUT -->
     <div id="checkout-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
         <div class="modal-panel modal-panel-lg">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
@@ -1241,7 +738,6 @@
                 </button>
             </div>
 
-            <!-- Item & Quantity Summary Bar -->
             <div class="surface-elevated" style="padding: 12px 14px; margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
                 <div style="display: flex; align-items: center; gap: 12px;">
                     <img id="co-product-img" src="" alt="" style="width: 54px; height: 54px; border-radius: 10px; object-fit: cover; background: var(--bg-primary);" />
@@ -1257,9 +753,8 @@
                 </div>
             </div>
 
-            <!-- Checkout Form -->
             <form id="checkout-form" onsubmit="confirmOrderSubmission(event)" style="display: flex; flex-direction: column; gap: 18px;">
-                <!-- Step 1: Customer Information -->
+                <!-- Step 1 -->
                 <div class="surface-card" style="padding: 16px;">
                     <h3 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 10px; color: var(--cyan);">Step 1: Customer Information</h3>
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
@@ -1274,7 +769,7 @@
                     </div>
                 </div>
 
-                <!-- Step 2: Delivery Location -->
+                <!-- Step 2 -->
                 <div class="surface-card" style="padding: 16px;">
                     <h3 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 4px; color: var(--cyan);">Step 2: Delivery Location</h3>
                     <p style="font-size: 0.84rem; font-weight: 700; margin-bottom: 12px;">Where should we deliver your order?</p>
@@ -1307,7 +802,7 @@
                     </div>
                 </div>
 
-                <!-- Step 3: Payment Method -->
+                <!-- Step 3 -->
                 <div class="surface-card" style="padding: 16px;">
                     <h3 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 10px; color: var(--cyan);">Step 3: Payment Method</h3>
 
@@ -1329,16 +824,15 @@
                         </label>
                     </div>
 
-                    <!-- Step 4: Prepaid Provider & Payment Proof -->
+                    <!-- Step 4 -->
                     <div id="prepaid-details-box" class="hidden surface-elevated" style="padding: 16px; margin-top: 14px; border-color: rgba(0, 213, 255, 0.4);">
                         <h4 style="font-size: 0.9rem; font-weight: 800; color: var(--cyan); margin-bottom: 10px;">Step 4: Prepaid Account & Payment Proof</h4>
 
-                        <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                        <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;">
                             <button type="button" id="provider-btn-Telebirr" onclick="selectPrepaidProvider('Telebirr')" class="cat-chip active">Telebirr</button>
                             <button type="button" id="provider-btn-CBE" onclick="selectPrepaidProvider('CBE')" class="cat-chip">Commercial Bank of Ethiopia (CBE)</button>
                         </div>
 
-                        <!-- Telebirr Account Box -->
                         <div id="account-info-Telebirr" class="surface-card" style="padding: 12px; margin-bottom: 12px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
                                 <div>
@@ -1353,7 +847,6 @@
                             </div>
                         </div>
 
-                        <!-- CBE Account Box -->
                         <div id="account-info-CBE" class="hidden surface-card" style="padding: 12px; margin-bottom: 12px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
                                 <div>
@@ -1393,7 +886,7 @@
                     </div>
                 </div>
 
-                <!-- Step 5: Complete Order Summary -->
+                <!-- Step 5 -->
                 <div class="surface-card" style="padding: 16px;">
                     <h3 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 10px; color: var(--cyan);">Step 5: Order Summary</h3>
                     <div id="co-summary-box" style="display: flex; flex-direction: column; gap: 6px; font-size: 0.84rem; color: var(--text-secondary);"></div>
@@ -1410,36 +903,27 @@
 
                     <div id="co-error-box" class="hidden" style="margin-top: 12px; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #FCA5A5; border-radius: 10px; padding: 10px 12px; font-size: 0.8rem; font-weight: 600;"></div>
 
-                    <button type="submit" id="confirm-order-btn" class="btn btn-primary" style="width: 100%; margin-top: 14px; padding: 13px 20px;">
-                        CONFIRM ORDER
-                    </button>
+                    <button type="submit" id="confirm-order-btn" class="btn btn-primary" style="width: 100%; margin-top: 14px; padding: 13px 20px;">CONFIRM ORDER</button>
                 </div>
             </form>
 
-            <!-- Order Success View -->
             <div id="order-success-box" class="hidden" style="text-align: center; padding: 16px 8px;">
                 <div style="width: 52px; height: 52px; border-radius: 50%; background: rgba(16, 185, 129, 0.16); color: #34D399; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
                     <i data-lucide="check-circle" style="width: 28px; height: 28px;"></i>
                 </div>
                 <h3 style="font-size: 1.25rem; font-weight: 900; margin-bottom: 6px;">Order Placed Successfully!</h3>
-                <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 14px;">
-                    Your order has been received and is now tracked in real time.
-                </p>
+                <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 14px;">Your order has been received and is now tracked in real time.</p>
                 <div class="surface-elevated" style="display: inline-block; padding: 10px 16px; font-size: 0.84rem; margin-bottom: 18px;">
                     Order ID: <strong id="success-order-id" style="color: var(--cyan);"></strong>
                 </div>
                 <div>
-                    <button onclick="goToOrderProgressFromSuccess()" class="btn btn-primary">
-                        View Order Progress
-                    </button>
+                    <button onclick="goToOrderProgressFromSuccess()" class="btn btn-primary">View Order Progress</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ==================================================================
-         MODAL 4: NOTIFICATIONS MODAL
-         ================================================================== -->
+    <!-- MODAL 4: NOTIFICATIONS -->
     <div id="notifications-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="notif-modal-title">
         <div class="modal-panel" style="max-width: 480px;">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
@@ -1456,14 +940,14 @@
     </div>
 
     <!-- ==================================================================
-         FIREBASE & SUPABASE APPLICATION SCRIPT (MODULE)
+         APPLICATION SCRIPT (FIREBASE AUTH + FIRESTORE, SUPABASE STORAGE)
          ================================================================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import {
             getAuth,
-            RecaptchaVerifier,
-            signInWithPhoneNumber,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
             onAuthStateChanged,
             signOut
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -1483,10 +967,8 @@
         import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
         // =====================================================================
-        // CONFIGURATION PLACEHOLDERS
+        // CONFIGURATION: PASTE YOUR KEYS HERE
         // =====================================================================
-        // FIREBASE CONFIG:
-        // [INSERT FIREBASE CONFIGURATION]
         const firebaseConfig = {
             apiKey: "[INSERT_FIREBASE_API_KEY]",
             authDomain: "[INSERT_FIREBASE_AUTH_DOMAIN]",
@@ -1496,45 +978,27 @@
             appId: "[INSERT_FIREBASE_APP_ID]"
         };
 
-        // SUPABASE URL:
-        // [INSERT SUPABASE PROJECT URL]
+        // Supabase Project URL, e.g. https://abcdxyz.supabase.co
         const SUPABASE_URL = "[INSERT_SUPABASE_PROJECT_URL]";
-
-        // SUPABASE ANON/PUBLISHABLE KEY:
-        // [INSERT SUPABASE PUBLIC KEY]
+        // Supabase anon / publishable key (never use the service_role key here)
         const SUPABASE_ANON_KEY = "[INSERT_SUPABASE_PUBLIC_KEY]";
 
-        // Separate buckets / paths for Supabase Storage
         const STORAGE_BUCKETS = {
             productImages: "product-images",
             customerSubmissions: "customer-submissions",
             paymentProofs: "payment-proofs"
         };
 
-        const DEFAULT_CATEGORIES = [
-            "All",
-            "Phones",
-            "Computers",
-            "Electronics",
-            "Clothes",
-            "Accessories",
-            "Home & Living",
-            "Other"
-        ];
+        // Phone numbers become hidden login emails: 2519XXXXXXXX@users.tijara.app
+        const PHONE_EMAIL_DOMAIN = "users.tijara.app";
 
-        const ORDER_FLOW_STEPS = [
-            "Pending",
-            "Accepted",
-            "Preparing",
-            "Out for Delivery",
-            "Delivered"
-        ];
+        const DEFAULT_CATEGORIES = ["All", "Phones", "Computers", "Electronics", "Clothes", "Accessories", "Home & Living", "Other"];
+        const ORDER_FLOW_STEPS = ["Pending", "Accepted", "Preparing", "Out for Delivery", "Delivered"];
 
-        const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB
+        const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
         const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
         const DRAFT_CHECKOUT_KEY = "tijara_draft_checkout_v1";
 
-        // Initialize Firebase & Supabase safely
         let app = null;
         let auth = null;
         let db = null;
@@ -1548,14 +1012,15 @@
                 app = initializeApp(firebaseConfig);
                 auth = getAuth(app);
                 db = getFirestore(app);
-                supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+                    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+                });
                 configReady = true;
             }
         } catch (err) {
             console.error("Initialization error:", err);
         }
 
-        // Application State
         const state = {
             currentSection: "home",
             progressTab: "orders",
@@ -1568,8 +1033,7 @@
             currentUser: null,
             userProfile: null,
             pendingAuthAction: null,
-            confirmationResult: null,
-            recaptchaVerifier: null,
+            authMode: "login",
             activeProduct: null,
             selectedGalleryImage: "",
             checkoutProduct: null,
@@ -1584,16 +1048,11 @@
             orders: [],
             offers: [],
             notifications: [],
-            unsubscribers: {
-                products: null,
-                orders: null,
-                offers: null,
-                notifications: null
-            }
+            unsubscribers: { products: null, orders: null, offers: null, notifications: null }
         };
 
         // =====================================================================
-        // UTILITY & FORMATTING HELPERS
+        // UTILITIES
         // =====================================================================
         function escapeHtml(str) {
             if (str === null || str === undefined) return "";
@@ -1613,26 +1072,20 @@
 
         function normalizeEthiopianPhone(rawPhone) {
             const cleaned = String(rawPhone || "").replace(/[\s()-]/g, "").trim();
-            if (/^\+251[179]\d{8}$/.test(cleaned)) {
-                return cleaned;
-            }
-            if (/^0[179]\d{8}$/.test(cleaned)) {
-                return "+251" + cleaned.slice(1);
-            }
-            if (/^[179]\d{8}$/.test(cleaned)) {
-                return "+251" + cleaned;
-            }
+            if (/^\+251[179]\d{8}$/.test(cleaned)) return cleaned;
+            if (/^0[179]\d{8}$/.test(cleaned)) return "+251" + cleaned.slice(1);
+            if (/^[179]\d{8}$/.test(cleaned)) return "+251" + cleaned;
             return null;
+        }
+
+        function phoneToEmail(normalizedPhone) {
+            return `${String(normalizedPhone).replace(/\D/g, "")}@${PHONE_EMAIL_DOMAIN}`;
         }
 
         function validateImageFile(file) {
             if (!file) return "No file selected.";
-            if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
-                return "Only JPG, PNG, and WebP images are allowed.";
-            }
-            if (file.size > MAX_IMAGE_BYTES) {
-                return "Image size must be 5 MB or less.";
-            }
+            if (!ALLOWED_IMAGE_TYPES.includes(file.type)) return "Only JPG, PNG, and WebP images are allowed.";
+            if (file.size > MAX_IMAGE_BYTES) return "Image size must be 5 MB or less.";
             return null;
         }
 
@@ -1646,25 +1099,15 @@
             const container = document.getElementById("toast-container");
             const el = document.createElement("div");
             el.className = "toast-item";
-            const colorMap = {
-                success: "#34D399",
-                error: "#F87171",
-                warning: "#FBBF24",
-                info: "#00D5FF"
-            };
-            const iconMap = {
-                success: "check-circle",
-                error: "alert-circle",
-                warning: "alert-triangle",
-                info: "info"
-            };
+            const colorMap = { success: "#34D399", error: "#F87171", warning: "#FBBF24", info: "#00D5FF" };
+            const iconMap = { success: "check-circle", error: "alert-circle", warning: "alert-triangle", info: "info" };
             el.style.borderColor = colorMap[type] || colorMap.info;
             el.innerHTML = `
                 <i data-lucide="${iconMap[type] || "info"}" style="width: 17px; height: 17px; color: ${colorMap[type] || colorMap.info}; flex-shrink: 0; margin-top: 1px;"></i>
                 <div style="flex: 1;">${escapeHtml(message)}</div>
             `;
             container.appendChild(el);
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
             setTimeout(() => {
                 el.style.opacity = "0";
                 el.style.transform = "translateY(-6px)";
@@ -1687,23 +1130,15 @@
             if (!ts) return "Just now";
             const d = typeof ts.toDate === "function" ? ts.toDate() : new Date(ts);
             if (Number.isNaN(d.getTime())) return "Just now";
-            return d.toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "short",
-                day: "numeric",
-                hour: "2-digit",
-                minute: "2-digit"
-            });
+            return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
         }
 
         // =====================================================================
-        // NAVIGATION & RESPONSIVE LAYOUT
+        // NAVIGATION
         // =====================================================================
         function syncResponsiveChrome() {
             const isDesktop = window.innerWidth >= 768;
-            const dNav = document.getElementById("desktop-nav");
             const dFooter = document.getElementById("desktop-footer");
-            if (dNav) dNav.style.display = isDesktop ? "flex" : "none";
             if (dFooter) dFooter.classList.toggle("hidden", !isDesktop);
         }
 
@@ -1712,7 +1147,7 @@
             const target = allowed.includes(sectionName) ? sectionName : "home";
             state.currentSection = target;
 
-            ["home", "progress", "sell", "contact"].forEach(sec => {
+            allowed.forEach(sec => {
                 const viewEl = document.getElementById(`view-${sec}`);
                 if (viewEl) viewEl.classList.toggle("hidden", sec !== target);
             });
@@ -1721,11 +1156,8 @@
                 btn.classList.toggle("active", btn.getAttribute("data-nav") === target);
             });
 
-            if (target === "progress") {
-                renderProgressSection();
-            } else if (target === "sell") {
-                renderSellSection();
-            }
+            if (target === "progress") renderProgressSection();
+            else if (target === "sell") renderSellSection();
 
             window.scrollTo({ top: 0, behavior: "smooth" });
             lucide.createIcons();
@@ -1737,7 +1169,7 @@
         };
 
         // =====================================================================
-        // FIRESTORE REAL-TIME PRODUCTS & CATEGORIES
+        // PRODUCTS (FIRESTORE REAL-TIME)
         // =====================================================================
         function subscribeToProducts() {
             if (!configReady || !db) {
@@ -1747,10 +1179,7 @@
                 return;
             }
 
-            if (state.unsubscribers.products) {
-                state.unsubscribers.products();
-            }
-
+            if (state.unsubscribers.products) state.unsubscribers.products();
             renderProductSkeletons();
 
             const qProducts = query(collection(db, "products"), where("status", "==", "active"));
@@ -1767,8 +1196,7 @@
 
                         const price = Number(data.price) || 0;
                         const oldPrice = data.oldPrice !== undefined && data.oldPrice !== null && data.oldPrice !== ""
-                            ? Number(data.oldPrice)
-                            : null;
+                            ? Number(data.oldPrice) : null;
 
                         let discountPct = Number(data.discount);
                         if ((!Number.isFinite(discountPct) || discountPct <= 0) && oldPrice && oldPrice > price && price > 0) {
@@ -1821,7 +1249,6 @@
             const strip = document.getElementById("category-strip");
             if (!strip) return;
             const categories = state.dynamicCategories.length > 0 ? state.dynamicCategories : DEFAULT_CATEGORIES;
-
             strip.innerHTML = categories.map(cat => {
                 const activeClass = state.selectedCategory === cat ? "cat-chip active" : "cat-chip";
                 return `<button type="button" class="${activeClass}" onclick="selectCategory('${escapeHtml(cat)}')">${escapeHtml(cat)}</button>`;
@@ -1865,13 +1292,7 @@
             if (state.searchQuery) {
                 const q = state.searchQuery;
                 list = list.filter(p => {
-                    const haystack = [
-                        p.title,
-                        p.category,
-                        p.description,
-                        p.specifications,
-                        p.stockStatus
-                    ].join(" ").toLowerCase();
+                    const haystack = [p.title, p.category, p.description, p.specifications, p.stockStatus].join(" ").toLowerCase();
                     return haystack.includes(q);
                 });
             }
@@ -1891,13 +1312,13 @@
                     return bTime - aTime;
                 });
             }
-
             return list;
         }
 
         function renderProductSkeletons() {
             const grid = document.getElementById("product-grid");
             if (!grid) return;
+            grid.style.gridTemplateColumns = "";
             grid.innerHTML = Array.from({ length: 8 }).map(() => `
                 <div class="product-card" style="padding: 10px;">
                     <div class="skeleton" style="aspect-ratio: 4 / 3; width: 100%; margin-bottom: 10px;"></div>
@@ -1921,9 +1342,7 @@
 
             const items = getFilteredSortedProducts();
             if (heading) {
-                heading.textContent = state.selectedCategory === "All"
-                    ? "Featured Products"
-                    : `${state.selectedCategory} Products`;
+                heading.textContent = state.selectedCategory === "All" ? "Featured Products" : `${state.selectedCategory} Products`;
             }
             if (countLabel) {
                 countLabel.textContent = `${items.length} ${items.length === 1 ? "product" : "products"} available in Jimma`;
@@ -1931,7 +1350,7 @@
 
             if (items.length === 0) {
                 const msg = !configReady
-                    ? "Configure Firebase and Supabase keys in index.html to load live products from Firestore."
+                    ? "Add your Firebase and Supabase keys in the CONFIGURATION section of index.html to load live products."
                     : (state.searchQuery || state.selectedCategory !== "All")
                         ? "No matching products found. Try clearing your search or selecting another category."
                         : "No active products are listed yet. Check back soon or submit a product to sell.";
@@ -1998,7 +1417,7 @@
         }
 
         // =====================================================================
-        // PRODUCT DETAILS MODAL (FETCHED FRESH FROM FIRESTORE)
+        // PRODUCT DETAILS MODAL
         // =====================================================================
         window.openProductDetails = async function (productDocId) {
             const localMatch = state.allProducts.find(p => p.id === productDocId || p.productId === productDocId);
@@ -2017,8 +1436,7 @@
                         const d = snap.data() || {};
                         const price = Number(d.price) || localMatch.price;
                         const oldPrice = d.oldPrice !== undefined && d.oldPrice !== null && d.oldPrice !== ""
-                            ? Number(d.oldPrice)
-                            : localMatch.oldPrice;
+                            ? Number(d.oldPrice) : localMatch.oldPrice;
                         let discountPct = Number(d.discount);
                         if ((!Number.isFinite(discountPct) || discountPct <= 0) && oldPrice && oldPrice > price && price > 0) {
                             discountPct = Math.round(((oldPrice - price) / oldPrice) * 100);
@@ -2038,9 +1456,7 @@
                             deliveryInfo: d.deliveryInfo ?? localMatch.deliveryInfo,
                             stockStatus: d.stockStatus || localMatch.stockStatus
                         };
-                        if (!state.selectedGalleryImage && images.length > 0) {
-                            state.selectedGalleryImage = images[0];
-                        }
+                        if (!state.selectedGalleryImage && images.length > 0) state.selectedGalleryImage = images[0];
                         populateDetailsModal(state.activeProduct);
                     }
                 } catch (err) {
@@ -2077,9 +1493,7 @@
 
             document.getElementById("detail-description").textContent = prod.description || "No description provided.";
             document.getElementById("detail-specs").textContent = prod.specifications || "Standard quality product verified by Tijara Store.";
-            if (prod.deliveryInfo) {
-                document.getElementById("detail-delivery-info").textContent = prod.deliveryInfo;
-            }
+            if (prod.deliveryInfo) document.getElementById("detail-delivery-info").textContent = prod.deliveryInfo;
 
             const mainImg = document.getElementById("detail-main-image");
             const activeSrc = state.selectedGalleryImage || (prod.images && prod.images[0]) || "";
@@ -2121,36 +1535,44 @@
         };
 
         // =====================================================================
-        // FIREBASE PHONE NUMBER OTP AUTHENTICATION
+        // AUTH: NAME + PHONE + PASSWORD (NO OTP)
+        // Sign up: name, phone, password. Login: phone, password.
         // =====================================================================
-        function ensureRecaptchaVerifier() {
-            if (!auth) return null;
-            if (!state.recaptchaVerifier) {
-                state.recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
-                    size: "normal"
-                });
+        function authErrorMessage(err) {
+            switch (err && err.code) {
+                case "auth/email-already-in-use": return "This phone number is already registered. Please log in.";
+                case "auth/invalid-credential":
+                case "auth/wrong-password":
+                case "auth/user-not-found": return "Wrong phone number or password.";
+                case "auth/weak-password": return "Password must be at least 6 characters.";
+                case "auth/too-many-requests": return "Too many attempts. Please wait a moment and try again.";
+                case "auth/network-request-failed": return "Network error. Check your internet connection.";
+                case "auth/operation-not-allowed": return "Email/Password sign-in is not enabled in Firebase Console.";
+                case "auth/invalid-email": return "Invalid phone number format.";
+                default: return (err && err.message) || "Something went wrong. Please try again.";
             }
-            return state.recaptchaVerifier;
         }
 
-        window.openAuthModal = function (pendingAction = null) {
+        window.setAuthMode = function (mode) {
+            const signup = mode === "signup";
+            state.authMode = signup ? "signup" : "login";
+            document.getElementById("auth-name-wrap").classList.toggle("hidden", !signup);
+            document.getElementById("auth-fullname").required = signup;
+            document.getElementById("auth-tab-login").classList.toggle("active", !signup);
+            document.getElementById("auth-tab-signup").classList.toggle("active", signup);
+            document.getElementById("auth-submit-btn").textContent = signup ? "Create Account" : "Log In";
+            document.getElementById("auth-password").autocomplete = signup ? "new-password" : "current-password";
+            document.getElementById("auth-error-msg").classList.add("hidden");
+        };
+
+        window.openAuthModal = function (pendingAction = null, mode = "login") {
             if (!configReady || !auth) {
-                showToast("Firebase configuration is required for phone OTP sign-in.", "warning");
+                showToast("Firebase and Supabase keys are not configured yet.", "warning");
                 return;
             }
             state.pendingAuthAction = pendingAction;
-            document.getElementById("otp-send-form").classList.remove("hidden");
-            document.getElementById("otp-verify-form").classList.add("hidden");
-            document.getElementById("auth-error-msg").classList.add("hidden");
-            document.getElementById("otp-verify-error-msg").classList.add("hidden");
-
-            if (state.userProfile) {
-                if (state.userProfile.fullName) document.getElementById("auth-fullname").value = state.userProfile.fullName;
-                if (state.userProfile.phoneNumber) document.getElementById("auth-phone").value = state.userProfile.phoneNumber;
-            }
-
+            setAuthMode(mode);
             document.getElementById("auth-modal").classList.remove("hidden");
-            ensureRecaptchaVerifier();
             lucide.createIcons();
         };
 
@@ -2158,103 +1580,54 @@
             document.getElementById("auth-modal").classList.add("hidden");
         };
 
-        window.backToPhoneStep = function () {
-            document.getElementById("otp-verify-form").classList.add("hidden");
-            document.getElementById("otp-send-form").classList.remove("hidden");
-            document.getElementById("otp-verify-error-msg").classList.add("hidden");
-        };
-
-        window.sendPhoneOtpCode = async function (event) {
+        window.submitAuthForm = async function (event) {
             event.preventDefault();
             const errBox = document.getElementById("auth-error-msg");
             errBox.classList.add("hidden");
+            const showErr = (m) => { errBox.textContent = m; errBox.classList.remove("hidden"); };
 
+            const signup = state.authMode === "signup";
             const fullName = document.getElementById("auth-fullname").value.trim();
-            const rawPhone = document.getElementById("auth-phone").value.trim();
-            const normalizedPhone = normalizeEthiopianPhone(rawPhone);
+            const phone = normalizeEthiopianPhone(document.getElementById("auth-phone").value);
+            const password = document.getElementById("auth-password").value;
 
-            if (!fullName || fullName.length < 2) {
-                errBox.textContent = "Please enter your full name.";
-                errBox.classList.remove("hidden");
-                return;
-            }
-            if (!normalizedPhone) {
-                errBox.textContent = "Enter a valid phone number (e.g., 09XXXXXXXX or +2519XXXXXXXX).";
-                errBox.classList.remove("hidden");
-                return;
-            }
+            if (signup && fullName.length < 2) return showErr("Please enter your full name.");
+            if (!phone) return showErr("Enter a valid phone number (09XXXXXXXX or +2519XXXXXXXX).");
+            if (password.length < 6) return showErr("Password must be at least 6 characters.");
 
-            const btn = document.getElementById("send-otp-btn");
+            const btn = document.getElementById("auth-submit-btn");
             btn.disabled = true;
-            btn.textContent = "Sending OTP...";
+            btn.textContent = signup ? "Creating account..." : "Logging in...";
 
             try {
-                state.pendingFullName = fullName;
-                const verifier = ensureRecaptchaVerifier();
-                const confirmation = await signInWithPhoneNumber(auth, normalizedPhone, verifier);
-                state.confirmationResult = confirmation;
-                document.getElementById("otp-sent-phone-display").textContent = normalizedPhone;
-                document.getElementById("otp-send-form").classList.add("hidden");
-                document.getElementById("otp-verify-form").classList.remove("hidden");
-                showToast("OTP sent to " + normalizedPhone, "success");
-            } catch (err) {
-                console.error("OTP send error:", err);
-                errBox.textContent = err.message || "Failed to send OTP. Check reCAPTCHA or phone number.";
-                errBox.classList.remove("hidden");
-                if (state.recaptchaVerifier) {
-                    try { state.recaptchaVerifier.clear(); } catch (_) {}
-                    state.recaptchaVerifier = null;
-                    ensureRecaptchaVerifier();
+                let user;
+                if (signup) {
+                    const cred = await createUserWithEmailAndPassword(auth, phoneToEmail(phone), password);
+                    user = cred.user;
+                    await saveOrUpdateUserProfile(user.uid, fullName, phone);
+                } else {
+                    const cred = await signInWithEmailAndPassword(auth, phoneToEmail(phone), password);
+                    user = cred.user;
+                    const snap = await getDoc(doc(db, "users", user.uid));
+                    state.userProfile = snap.exists()
+                        ? { uid: user.uid, ...snap.data() }
+                        : { uid: user.uid, fullName: "Customer", phoneNumber: phone };
+                    updateHeaderAuthUI();
                 }
-            } finally {
-                btn.disabled = false;
-                btn.textContent = "Send OTP Code";
-            }
-        };
 
-        window.verifyPhoneOtpCode = async function (event) {
-            event.preventDefault();
-            const errBox = document.getElementById("otp-verify-error-msg");
-            errBox.classList.add("hidden");
-
-            const code = document.getElementById("auth-otp-code").value.trim();
-            if (!/^\d{6}$/.test(code)) {
-                errBox.textContent = "Enter the 6-digit OTP code.";
-                errBox.classList.remove("hidden");
-                return;
-            }
-            if (!state.confirmationResult) {
-                errBox.textContent = "OTP session expired. Please request a new code.";
-                errBox.classList.remove("hidden");
-                return;
-            }
-
-            const btn = document.getElementById("verify-otp-btn");
-            btn.disabled = true;
-            btn.textContent = "Verifying...";
-
-            try {
-                const credential = await state.confirmationResult.confirm(code);
-                const user = credential.user;
-                const enteredName = (state.pendingFullName || document.getElementById("auth-fullname").value || "").trim();
-                const phoneVal = user.phoneNumber || normalizeEthiopianPhone(document.getElementById("auth-phone").value);
-
-                await saveOrUpdateUserProfile(user.uid, enteredName, phoneVal);
+                document.getElementById("auth-password").value = "";
                 closeAuthModal();
-                showToast("Phone verified successfully.", "success");
+                showToast(signup ? "Account created. Welcome!" : "Logged in successfully.", "success");
 
                 const action = state.pendingAuthAction;
                 state.pendingAuthAction = null;
-                if (action) {
-                    await executePendingAuthAction(action);
-                }
+                if (action) await executePendingAuthAction(action);
             } catch (err) {
-                console.error("OTP verify error:", err);
-                errBox.textContent = err.message || "Invalid OTP code. Please try again.";
-                errBox.classList.remove("hidden");
+                console.error("Auth error:", err);
+                showErr(authErrorMessage(err));
             } finally {
                 btn.disabled = false;
-                btn.textContent = "Verify & Continue";
+                btn.textContent = state.authMode === "signup" ? "Create Account" : "Log In";
             }
         };
 
@@ -2334,16 +1707,17 @@
                 if (state.unsubscribers[k]) state.unsubscribers[k]();
             });
 
+            const sortByCreated = (list) => list.sort((a, b) => {
+                const ta = a.createdAt && typeof a.createdAt.toMillis === "function" ? a.createdAt.toMillis() : 0;
+                const tb = b.createdAt && typeof b.createdAt.toMillis === "function" ? b.createdAt.toMillis() : 0;
+                return tb - ta;
+            });
+
             const qOrders = query(collection(db, "orders"), where("userId", "==", uid));
             state.unsubscribers.orders = onSnapshot(qOrders, (snap) => {
                 const list = [];
                 snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-                list.sort((a, b) => {
-                    const ta = a.createdAt && typeof a.createdAt.toMillis === "function" ? a.createdAt.toMillis() : 0;
-                    const tb = b.createdAt && typeof b.createdAt.toMillis === "function" ? b.createdAt.toMillis() : 0;
-                    return tb - ta;
-                });
-                state.orders = list;
+                state.orders = sortByCreated(list);
                 if (state.currentSection === "progress") renderOrdersList();
             }, (err) => console.error("Orders listener error:", err));
 
@@ -2351,12 +1725,7 @@
             state.unsubscribers.offers = onSnapshot(qOffers, (snap) => {
                 const list = [];
                 snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-                list.sort((a, b) => {
-                    const ta = a.createdAt && typeof a.createdAt.toMillis === "function" ? a.createdAt.toMillis() : 0;
-                    const tb = b.createdAt && typeof b.createdAt.toMillis === "function" ? b.createdAt.toMillis() : 0;
-                    return tb - ta;
-                });
-                state.offers = list;
+                state.offers = sortByCreated(list);
                 if (state.currentSection === "progress") renderOffersList();
             }, (err) => console.error("Offers listener error:", err));
 
@@ -2364,12 +1733,7 @@
             state.unsubscribers.notifications = onSnapshot(qNotifs, (snap) => {
                 const list = [];
                 snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-                list.sort((a, b) => {
-                    const ta = a.createdAt && typeof a.createdAt.toMillis === "function" ? a.createdAt.toMillis() : 0;
-                    const tb = b.createdAt && typeof b.createdAt.toMillis === "function" ? b.createdAt.toMillis() : 0;
-                    return tb - ta;
-                });
-                state.notifications = list;
+                state.notifications = sortByCreated(list);
                 const hasUnread = list.some(n => !n.isRead);
                 const dot = document.getElementById("notif-badge-dot");
                 if (dot) dot.classList.toggle("hidden", !hasUnread);
@@ -2392,11 +1756,11 @@
         }
 
         // =====================================================================
-        // CHECKOUT, DRAFT PERSISTENCE & ORDER SUBMISSION
+        // CHECKOUT & DRAFT PERSISTENCE
         // =====================================================================
         function initiateCheckoutForProduct(product) {
             if (!state.currentUser) {
-                openAuthModal({ type: "checkout", product });
+                openAuthModal({ type: "checkout", product }, "login");
                 return;
             }
             openCheckoutModal(product, null);
@@ -2437,9 +1801,7 @@
             }
 
             const mode = draftData?.paymentMode || "COD";
-            document.querySelectorAll('input[name="paymentMode"]').forEach(r => {
-                r.checked = r.value === mode;
-            });
+            document.querySelectorAll('input[name="paymentMode"]').forEach(r => { r.checked = r.value === mode; });
             handlePaymentModeChange();
             selectPrepaidProvider(state.prepaidProvider);
 
@@ -2606,15 +1968,11 @@
                 transactionReference: document.getElementById("co-tx-ref").value,
                 savedAt: Date.now()
             };
-            try {
-                localStorage.setItem(DRAFT_CHECKOUT_KEY, JSON.stringify(draft));
-            } catch (_) {}
+            try { localStorage.setItem(DRAFT_CHECKOUT_KEY, JSON.stringify(draft)); } catch (_) {}
         }
 
         function clearDraftCheckoutState() {
-            try {
-                localStorage.removeItem(DRAFT_CHECKOUT_KEY);
-            } catch (_) {}
+            try { localStorage.removeItem(DRAFT_CHECKOUT_KEY); } catch (_) {}
             checkAndRenderIncompleteCheckoutCard();
         }
 
@@ -2623,15 +1981,9 @@
             if (!card) return;
             try {
                 const raw = localStorage.getItem(DRAFT_CHECKOUT_KEY);
-                if (!raw) {
-                    card.classList.add("hidden");
-                    return;
-                }
+                if (!raw) { card.classList.add("hidden"); return; }
                 const draft = JSON.parse(raw);
-                if (!draft || !draft.productId) {
-                    card.classList.add("hidden");
-                    return;
-                }
+                if (!draft || !draft.productId) { card.classList.add("hidden"); return; }
                 const total = (Number(draft.unitPrice) || 0) * (Number(draft.quantity) || 1);
                 document.getElementById("incomplete-title").textContent = draft.productTitle || "Unfinished Order";
                 document.getElementById("incomplete-meta").textContent = `Qty: ${draft.quantity || 1} • Total: ${formatETB(total)}`;
@@ -2654,7 +2006,7 @@
                     images: draft.productImage ? [draft.productImage] : []
                 };
                 if (!state.currentUser) {
-                    openAuthModal({ type: "checkout", product: prod, draft });
+                    openAuthModal({ type: "checkout", product: prod, draft }, "login");
                     return;
                 }
                 openCheckoutModal(prod, draft);
@@ -2668,44 +2020,41 @@
             showToast("Draft checkout cleared.", "info");
         };
 
+        // =====================================================================
+        // SUPABASE STORAGE UPLOADS
+        // =====================================================================
+        function supabaseErrorMessage(err) {
+            const m = String((err && err.message) || err || "").toLowerCase();
+            if (m.includes("bucket not found")) return "Storage bucket not found. Create the buckets in Supabase first.";
+            if (m.includes("row-level security") || m.includes("policy") || m.includes("unauthorized")) {
+                return "Upload blocked by Supabase policy. Run the storage SQL policy in the Supabase SQL Editor.";
+            }
+            if (m.includes("failed to fetch") || m.includes("network")) return "Network error while uploading. Please try again.";
+            if (m.includes("payload too large") || m.includes("exceeded")) return "Image is too large to upload.";
+            return (err && err.message) || "Image upload failed.";
+        }
+
         async function uploadFileToSupabase(bucket, folderPath, file, onProgress) {
             if (!supabase) throw new Error("Supabase is not configured.");
             const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
-            const fileName = `${Date.now()}_${Math.random().toString(36).substring(2, 8)}.${ext}`;
-            const objectPath = `${folderPath}/${fileName}`;
+            const objectPath = `${folderPath}/${Date.now()}_${Math.random().toString(36).substring(2, 8)}.${ext}`;
 
             if (typeof onProgress === "function") onProgress(25);
 
-            const { error: uploadError } = await supabase.storage
-                .from(bucket)
-                .upload(objectPath, file, {
-                    contentType: file.type,
-                    upsert: false
-                });
-
-            if (uploadError) {
-                throw new Error(uploadError.message || "Image upload failed.");
-            }
-
-            if (typeof onProgress === "function") onProgress(85);
-
-            if (bucket === STORAGE_BUCKETS.paymentProofs) {
-                const { data: signedData, error: signedErr } = await supabase.storage
-                    .from(bucket)
-                    .createSignedUrl(objectPath, 60 * 60 * 24 * 30);
-                if (typeof onProgress === "function") onProgress(100);
-                if (!signedErr && signedData?.signedUrl) {
-                    return signedData.signedUrl;
-                }
-                return `${bucket}/${objectPath}`;
-            }
-
-            const { data: publicData } = supabase.storage
-                .from(bucket)
-                .getPublicUrl(objectPath);
+            const { error } = await supabase.storage.from(bucket).upload(objectPath, file, {
+                contentType: file.type,
+                cacheControl: "3600",
+                upsert: false
+            });
+            if (error) throw new Error(supabaseErrorMessage(error));
 
             if (typeof onProgress === "function") onProgress(100);
-            return publicData?.publicUrl || `${bucket}/${objectPath}`;
+
+            // Payment proofs are private: keep only the storage path.
+            if (bucket === STORAGE_BUCKETS.paymentProofs) return `${bucket}/${objectPath}`;
+
+            const { data } = supabase.storage.from(bucket).getPublicUrl(objectPath);
+            return data.publicUrl;
         }
 
         window.confirmOrderSubmission = async function (event) {
@@ -2714,51 +2063,27 @@
 
             const errBox = document.getElementById("co-error-box");
             errBox.classList.add("hidden");
+            const showErr = (m) => { errBox.textContent = m; errBox.classList.remove("hidden"); };
 
             if (!configReady || !db || !state.currentUser) {
-                errBox.textContent = "Please sign in with your phone number before placing an order.";
-                errBox.classList.remove("hidden");
-                return;
+                return showErr("Please log in before placing an order.");
             }
-
-            if (!state.checkoutProduct) {
-                errBox.textContent = "No product selected for checkout.";
-                errBox.classList.remove("hidden");
-                return;
-            }
+            if (!state.checkoutProduct) return showErr("No product selected for checkout.");
 
             const customerName = document.getElementById("co-customer-name").value.trim();
-            const rawCustomerPhone = document.getElementById("co-customer-phone").value.trim();
-            const normalizedCustomerPhone = normalizeEthiopianPhone(rawCustomerPhone);
-
+            const normalizedCustomerPhone = normalizeEthiopianPhone(document.getElementById("co-customer-phone").value.trim());
             const city = document.getElementById("co-city").value.trim();
             const area = document.getElementById("co-area").value.trim();
             const street = document.getElementById("co-street").value.trim();
             const instructions = document.getElementById("co-instructions").value.trim();
 
-            if (!customerName || customerName.length < 2) {
-                errBox.textContent = "Please enter your full name.";
-                errBox.classList.remove("hidden");
-                return;
-            }
-            if (!normalizedCustomerPhone) {
-                errBox.textContent = "Please enter a valid customer phone number.";
-                errBox.classList.remove("hidden");
-                return;
-            }
-            if (!city || !area || !street) {
-                errBox.textContent = "Please enter your city, area/neighborhood, and street/landmark.";
-                errBox.classList.remove("hidden");
-                return;
-            }
+            if (!customerName || customerName.length < 2) return showErr("Please enter your full name.");
+            if (!normalizedCustomerPhone) return showErr("Please enter a valid customer phone number.");
+            if (!city || !area || !street) return showErr("Please enter your city, area/neighborhood, and street/landmark.");
 
             const qty = Math.max(1, Number(state.checkoutQty) || 1);
             const unitPrice = Number(state.checkoutProduct.price) || 0;
-            if (unitPrice <= 0) {
-                errBox.textContent = "Invalid product price.";
-                errBox.classList.remove("hidden");
-                return;
-            }
+            if (unitPrice <= 0) return showErr("Invalid product price.");
             const totalPrice = unitPrice * qty;
 
             const mode = document.querySelector('input[name="paymentMode"]:checked')?.value || "COD";
@@ -2770,26 +2095,14 @@
 
             if (mode === "PREPAID") {
                 paymentMethod = state.prepaidProvider === "CBE" ? "CBE" : "Telebirr";
-                const rawPayPhone = document.getElementById("co-payment-phone").value.trim();
-                const normPayPhone = normalizeEthiopianPhone(rawPayPhone);
+                const normPayPhone = normalizeEthiopianPhone(document.getElementById("co-payment-phone").value.trim());
                 transactionReference = document.getElementById("co-tx-ref").value.trim();
 
-                if (!normPayPhone) {
-                    errBox.textContent = "Enter a valid sender payment phone number.";
-                    errBox.classList.remove("hidden");
-                    return;
-                }
-                if (!state.paymentProofFile) {
-                    errBox.textContent = "Payment screenshot is required for Pay First orders.";
-                    errBox.classList.remove("hidden");
-                    return;
-                }
+                if (!normPayPhone) return showErr("Enter a valid sender payment phone number.");
+                if (!state.paymentProofFile) return showErr("Payment screenshot is required for Pay First orders.");
                 const fileErr = validateImageFile(state.paymentProofFile);
-                if (fileErr) {
-                    errBox.textContent = fileErr;
-                    errBox.classList.remove("hidden");
-                    return;
-                }
+                if (fileErr) return showErr(fileErr);
+
                 paymentPhone = normPayPhone;
                 paymentStatus = "Pending Verification";
             }
@@ -2822,9 +2135,7 @@
                 await saveOrUpdateUserProfile(state.currentUser.uid, customerName, normalizedCustomerPhone);
 
                 const orderId = generateId("ORD");
-                const deliveryLocationStr = [street, area, city, instructions ? `(${instructions})` : ""]
-                    .filter(Boolean)
-                    .join(", ");
+                const deliveryLocationStr = [street, area, city, instructions ? `(${instructions})` : ""].filter(Boolean).join(", ");
 
                 const orderDoc = {
                     orderId,
@@ -2877,8 +2188,7 @@
                 showToast("Order confirmed!", "success");
             } catch (err) {
                 console.error("Order submission error:", err);
-                errBox.textContent = err.message || "Failed to place order. Please try again.";
-                errBox.classList.remove("hidden");
+                showErr(err.message || "Failed to place order. Please try again.");
             } finally {
                 state.isSubmittingOrder = false;
                 confirmBtn.disabled = false;
@@ -2893,7 +2203,7 @@
         };
 
         // =====================================================================
-        // PROGRESS DASHBOARD (ORDERS, SELLING OFFERS, INCOMPLETE CHECKOUT)
+        // PROGRESS DASHBOARD
         // =====================================================================
         function renderProgressSection() {
             checkAndRenderIncompleteCheckoutCard();
@@ -3028,20 +2338,17 @@
             container.innerHTML = state.offers.map(off => {
                 const rawStatus = String(off.status || "pending_review");
                 const norm = rawStatus.toLowerCase();
-                let displayStatus = "Under Review";
                 let badgeHtml = `<span class="badge badge-amber">Under Review</span>`;
                 let specialBanner = "";
 
                 if (norm === "sold") {
-                    displayStatus = "Sold";
                     badgeHtml = `<span class="badge badge-green">Sold</span>`;
                     specialBanner = `<div class="surface-elevated" style="padding: 10px 12px; margin-top: 10px; border-color: rgba(16, 185, 129, 0.45); color: #34D399; font-size: 0.82rem; font-weight: 800;">Congratulations! Your product has been sold.</div>`;
                 } else if (norm === "approved" || norm === "listed") {
-                    displayStatus = norm === "listed" ? "Listed" : "Approved";
+                    const displayStatus = norm === "listed" ? "Listed" : "Approved";
                     badgeHtml = `<span class="badge badge-blue">${escapeHtml(displayStatus)}</span>`;
                     specialBanner = `<div class="surface-elevated" style="padding: 10px 12px; margin-top: 10px; border-color: rgba(0, 213, 255, 0.45); color: var(--cyan); font-size: 0.82rem; font-weight: 800;">Your product has been approved and listed on Tijara Store!</div>`;
                 } else if (norm === "rejected") {
-                    displayStatus = "Rejected";
                     badgeHtml = `<span class="badge badge-red">Rejected</span>`;
                 }
 
@@ -3074,20 +2381,18 @@
         }
 
         // =====================================================================
-        // SELLING SUBMISSION FLOW
+        // SELLING SUBMISSION
         // =====================================================================
         function renderSellSection() {
             if (state.currentUser && state.userProfile?.phoneNumber) {
                 const phoneInput = document.getElementById("sell-phone");
-                if (phoneInput && !phoneInput.value) {
-                    phoneInput.value = state.userProfile.phoneNumber;
-                }
+                if (phoneInput && !phoneInput.value) phoneInput.value = state.userProfile.phoneNumber;
             }
         }
 
         window.handleStartSellingClick = function () {
             if (!state.currentUser) {
-                openAuthModal({ type: "sell_form" });
+                openAuthModal({ type: "sell_form" }, "login");
                 return;
             }
             revealSellingForm();
@@ -3139,7 +2444,7 @@
             if (state.isSubmittingOffer) return;
 
             if (!configReady || !db || !state.currentUser) {
-                openAuthModal({ type: "sell_form" });
+                openAuthModal({ type: "sell_form" }, "login");
                 return;
             }
 
@@ -3148,30 +2453,14 @@
             const condition = document.getElementById("sell-condition").value;
             const expectedPrice = Number(document.getElementById("sell-expected-price").value);
             const description = document.getElementById("sell-description").value.trim();
-            const rawSellerPhone = document.getElementById("sell-phone").value.trim();
-            const normalizedSellerPhone = normalizeEthiopianPhone(rawSellerPhone);
+            const normalizedSellerPhone = normalizeEthiopianPhone(document.getElementById("sell-phone").value.trim());
             const additionalInfo = document.getElementById("sell-extra-info").value.trim();
 
-            if (!productName || productName.length < 2) {
-                showToast("Please enter a valid product name.", "error");
-                return;
-            }
-            if (!Number.isFinite(expectedPrice) || expectedPrice <= 0) {
-                showToast("Enter a valid expected selling price in ETB.", "error");
-                return;
-            }
-            if (!description) {
-                showToast("Please provide a product description.", "error");
-                return;
-            }
-            if (!normalizedSellerPhone) {
-                showToast("Enter a valid seller phone number.", "error");
-                return;
-            }
-            if (!state.sellImagesFiles || state.sellImagesFiles.length === 0) {
-                showToast("Please select at least one product image.", "error");
-                return;
-            }
+            if (!productName || productName.length < 2) return showToast("Please enter a valid product name.", "error");
+            if (!Number.isFinite(expectedPrice) || expectedPrice <= 0) return showToast("Enter a valid expected selling price in ETB.", "error");
+            if (!description) return showToast("Please provide a product description.", "error");
+            if (!normalizedSellerPhone) return showToast("Enter a valid seller phone number.", "error");
+            if (!state.sellImagesFiles || state.sellImagesFiles.length === 0) return showToast("Please select at least one product image.", "error");
 
             state.isSubmittingOffer = true;
             const submitBtn = document.getElementById("submit-for-review-btn");
@@ -3266,7 +2555,7 @@
         };
 
         // =====================================================================
-        // NOTIFICATIONS MODAL
+        // NOTIFICATIONS
         // =====================================================================
         window.openNotificationsModal = function () {
             renderNotificationsModalList();
@@ -3302,12 +2591,17 @@
             if (!configReady || !db || !state.currentUser) return;
             const unread = state.notifications.filter(n => !n.isRead);
             for (const item of unread) {
-                try {
-                    await updateDoc(doc(db, "notifications", item.id), { isRead: true });
-                } catch (_) {}
+                try { await updateDoc(doc(db, "notifications", item.id), { isRead: true }); } catch (_) {}
             }
             showToast("Notifications marked as read.", "info");
         };
+
+        // =====================================================================
+        // EXPOSE MODULE FUNCTIONS USED BY INLINE HANDLERS
+        // (module scope is private, so inline onclick/oninput need these)
+        // =====================================================================
+        window.copyText = copyText;
+        window.saveDraftCheckoutState = saveDraftCheckoutState;
 
         // =====================================================================
         // AUTH STATE & INITIALIZATION
@@ -3316,13 +2610,18 @@
             onAuthStateChanged(auth, async (user) => {
                 state.currentUser = user || null;
                 if (user) {
-                    try {
-                        const snap = await getDoc(doc(db, "users", user.uid));
-                        state.userProfile = snap.exists()
-                            ? { uid: user.uid, ...snap.data() }
-                            : { uid: user.uid, fullName: "", phoneNumber: user.phoneNumber || "" };
-                    } catch (_) {
-                        state.userProfile = { uid: user.uid, fullName: "", phoneNumber: user.phoneNumber || "" };
+                    const loaded = () => state.userProfile && state.userProfile.uid === user.uid && state.userProfile.fullName;
+                    if (!loaded()) {
+                        try {
+                            const snap = await getDoc(doc(db, "users", user.uid));
+                            if (!loaded()) {
+                                state.userProfile = snap.exists()
+                                    ? { uid: user.uid, ...snap.data() }
+                                    : { uid: user.uid, fullName: "", phoneNumber: "" };
+                            }
+                        } catch (_) {
+                            state.userProfile = state.userProfile || { uid: user.uid, fullName: "", phoneNumber: "" };
+                        }
                     }
                     updateHeaderAuthUI();
                     attachUserListeners(user.uid);
