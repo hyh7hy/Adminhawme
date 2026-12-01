@@ -964,24 +964,23 @@
             serverTimestamp,
             updateDoc
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-        import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
         // =====================================================================
         // CONFIGURATION: PASTE YOUR KEYS HERE
         // =====================================================================
         const firebaseConfig = {
-            apiKey: "[INSERT_FIREBASE_API_KEY]",
-            authDomain: "[INSERT_FIREBASE_AUTH_DOMAIN]",
-            projectId: "[INSERT_FIREBASE_PROJECT_ID]",
-            storageBucket: "[INSERT_FIREBASE_STORAGE_BUCKET]",
-            messagingSenderId: "[INSERT_FIREBASE_MESSAGING_SENDER_ID]",
-            appId: "[INSERT_FIREBASE_APP_ID]"
+            apiKey: "AIzaSyCayGcfnpCAGNDph3YTyEA9_KDdD2C5Fg0",
+            authDomain: "my-tiktok-cbd6f.firebaseapp.com",
+            projectId: "my-tiktok-cbd6f",
+            storageBucket: "my-tiktok-cbd6f.firebasestorage.app",
+            messagingSenderId: "964441294320",
+            appId: "1:964441294320:web:4c8da74a0cee8ed2644935"
         };
 
-        // Supabase Project URL, e.g. https://abcdxyz.supabase.co
-        const SUPABASE_URL = "[INSERT_SUPABASE_PROJECT_URL]";
-        // Supabase anon / publishable key (never use the service_role key here)
-        const SUPABASE_ANON_KEY = "[INSERT_SUPABASE_PUBLIC_KEY]";
+        // Supabase (same project, bucket and publishable key as your working HAWME site)
+        const SUPABASE_URL = "https://akoddbuemubeorwfwonv.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_e433Ao5lccy9spSTVpMqOw_hw25ae_f";
+        const SUPABASE_BUCKET = "campaign-images";
 
         const STORAGE_BUCKETS = {
             productImages: "product-images",
@@ -1002,7 +1001,6 @@
         let app = null;
         let auth = null;
         let db = null;
-        let supabase = null;
         let configReady = false;
 
         try {
@@ -1012,9 +1010,6 @@
                 app = initializeApp(firebaseConfig);
                 auth = getAuth(app);
                 db = getFirestore(app);
-                supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-                    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
-                });
                 configReady = true;
             }
         } catch (err) {
@@ -2023,38 +2018,47 @@
         // =====================================================================
         // SUPABASE STORAGE UPLOADS
         // =====================================================================
-        function supabaseErrorMessage(err) {
-            const m = String((err && err.message) || err || "").toLowerCase();
-            if (m.includes("bucket not found")) return "Storage bucket not found. Create the buckets in Supabase first.";
-            if (m.includes("row-level security") || m.includes("policy") || m.includes("unauthorized")) {
-                return "Upload blocked by Supabase policy. Run the storage SQL policy in the Supabase SQL Editor.";
+        function supabaseErrorMessage(status, text) {
+            const m = String(text || "").toLowerCase();
+            if (m.includes("bucket not found")) return "Storage bucket not found in Supabase.";
+            if (status === 401 || status === 403 || m.includes("row-level security") || m.includes("policy")) {
+                return "Upload blocked by Supabase storage policy.";
             }
-            if (m.includes("failed to fetch") || m.includes("network")) return "Network error while uploading. Please try again.";
-            if (m.includes("payload too large") || m.includes("exceeded")) return "Image is too large to upload.";
-            return (err && err.message) || "Image upload failed.";
+            if (status === 413 || m.includes("too large") || m.includes("exceeded")) return "Image is too large to upload.";
+            return `Upload failed (${status}). ${String(text || "").slice(0, 120)}`;
         }
 
-        async function uploadFileToSupabase(bucket, folderPath, file, onProgress) {
-            if (!supabase) throw new Error("Supabase is not configured.");
+        // Same upload method as the working HAWME site: REST call with the publishable key.
+        async function uploadFileToSupabase(label, folderPath, file, onProgress) {
             const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
-            const objectPath = `${folderPath}/${Date.now()}_${Math.random().toString(36).substring(2, 8)}.${ext}`;
+            const rand = Math.random().toString(36).substring(2, 7);
+            const objectPath = `offers/${label}_${folderPath}_${Date.now()}_${rand}.${ext}`;
 
             if (typeof onProgress === "function") onProgress(25);
 
-            const { error } = await supabase.storage.from(bucket).upload(objectPath, file, {
-                contentType: file.type,
-                cacheControl: "3600",
-                upsert: false
-            });
-            if (error) throw new Error(supabaseErrorMessage(error));
+            let response;
+            try {
+                response = await fetch(`${SUPABASE_URL}/storage/v1/object/${SUPABASE_BUCKET}/${objectPath}`, {
+                    method: "POST",
+                    headers: {
+                        "apikey": SUPABASE_ANON_KEY,
+                        "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+                        "Content-Type": file.type || "image/jpeg",
+                        "x-upsert": "true"
+                    },
+                    body: file
+                });
+            } catch (e) {
+                throw new Error("Network error while uploading. Please try again.");
+            }
+
+            if (!response.ok) {
+                const errText = await response.text();
+                throw new Error(supabaseErrorMessage(response.status, errText));
+            }
 
             if (typeof onProgress === "function") onProgress(100);
-
-            // Payment proofs are private: keep only the storage path.
-            if (bucket === STORAGE_BUCKETS.paymentProofs) return `${bucket}/${objectPath}`;
-
-            const { data } = supabase.storage.from(bucket).getPublicUrl(objectPath);
-            return data.publicUrl;
+            return `${SUPABASE_URL}/storage/v1/object/public/${SUPABASE_BUCKET}/${objectPath}`;
         }
 
         window.confirmOrderSubmission = async function (event) {
