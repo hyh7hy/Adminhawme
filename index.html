@@ -757,156 +757,181 @@
             </div>
 
             <form id="checkout-form" onsubmit="confirmOrderSubmission(event)" style="display: flex; flex-direction: column; gap: 18px;">
-                <!-- Step 1 -->
-                <div class="surface-card" style="padding: 16px;">
-                    <h3 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 10px; color: var(--cyan);">Step 1: Customer Information</h3>
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
-                        <div>
-                            <label class="field-label" for="co-customer-name">Full Name *</label>
-                            <input type="text" id="co-customer-name" class="input-field" required oninput="saveDraftCheckoutState()" />
-                        </div>
-                        <div>
-                            <label class="field-label" for="co-customer-phone">Phone Number *</label>
-                            <input type="tel" id="co-customer-phone" class="input-field" required oninput="saveDraftCheckoutState()" />
+
+                <!-- TIJARA-CHANGE: checkout is now two pages. PAGE 1 = delivery details (Steps 1-2) + Next -->
+                <div id="co-step-delivery" style="display: flex; flex-direction: column; gap: 18px;">
+
+                    <!-- Step 1 -->
+                    <div class="surface-card" style="padding: 16px;">
+                        <h3 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 10px; color: var(--cyan);">Step 1: Customer Information</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+                            <div>
+                                <label class="field-label" for="co-customer-name">Full Name *</label>
+                                <input type="text" id="co-customer-name" class="input-field" required oninput="saveDraftCheckoutState()" />
+                            </div>
+                            <div>
+                                <label class="field-label" for="co-customer-phone">Phone Number *</label>
+                                <input type="tel" id="co-customer-phone" class="input-field" required oninput="saveDraftCheckoutState()" />
+                            </div>
                         </div>
                     </div>
+
+                    <!-- Step 2 -->
+                    <div class="surface-card" style="padding: 16px;">
+                        <h3 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 4px; color: var(--cyan);">Step 2: Delivery Location</h3>
+                        <p style="font-size: 0.84rem; font-weight: 700; margin-bottom: 12px;">Where should we deliver your order?</p>
+
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;">
+                            <button type="button" id="detect-gps-btn" onclick="detectCustomerGps()" class="btn btn-secondary btn-sm">
+                                <i data-lucide="map-pin" style="width: 15px; height: 15px; color: var(--cyan);"></i>
+                                Detect my location
+                            </button>
+                            <span id="gps-status-label" style="font-size: 0.76rem; color: var(--text-secondary); align-self: center;"></span>
+                        </div>
+
+                        <!-- TIJARA-CHANGE: destination selector (Bajaj fare zone) -->
+                        <div style="margin-bottom: 12px;">
+                            <label class="field-label" for="co-destination">Delivery Destination *</label>
+                            <select id="co-destination" class="select-field" required onchange="handleDestinationChange()"></select>
+                            <div id="co-delivery-fee-label" style="font-size: 0.78rem; font-weight: 700; color: var(--cyan); margin-top: 6px;">Select a destination to see the delivery fee.</div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px;">
+                            <div>
+                                <label class="field-label" for="co-city">City *</label>
+                                <input type="text" id="co-city" class="input-field" required value="Jimma" oninput="saveDraftCheckoutState()" />
+                            </div>
+                            <div>
+                                <label class="field-label" for="co-area">Area or Neighborhood *</label>
+                                <input type="text" id="co-area" class="input-field" required placeholder="e.g., Kochi, Ginjo, Mendera" oninput="saveDraftCheckoutState()" />
+                            </div>
+                            <div>
+                                <label class="field-label" for="co-street">Street or Landmark *</label>
+                                <input type="text" id="co-street" class="input-field" required placeholder="Near landmark or street name" oninput="saveDraftCheckoutState()" />
+                            </div>
+                        </div>
+                        <div style="margin-top: 12px;">
+                            <label class="field-label" for="co-instructions">Additional Delivery Instructions</label>
+                            <input type="text" id="co-instructions" class="input-field" placeholder="Gate color, call on arrival, floor, etc." oninput="saveDraftCheckoutState()" />
+                        </div>
+                        <!-- TIJARA-CHANGE: optional alternative contact -->
+                        <div style="margin-top: 12px;">
+                            <label class="field-label" for="co-alt-phone">Alternative Contact Phone (Optional)</label>
+                            <input type="tel" id="co-alt-phone" class="input-field" placeholder="+2519XXXXXXXX or 09XXXXXXXX" oninput="saveDraftCheckoutState()" />
+                        </div>
+                    </div>
+
+                    <button type="button" id="co-next-btn" onclick="goToCheckoutPayment()" class="btn btn-primary" style="width: 100%; padding: 13px 20px;">NEXT</button>
                 </div>
 
-                <!-- Step 2 -->
-                <div class="surface-card" style="padding: 16px;">
-                    <h3 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 4px; color: var(--cyan);">Step 2: Delivery Location</h3>
-                    <p style="font-size: 0.84rem; font-weight: 700; margin-bottom: 12px;">Where should we deliver your order?</p>
+                <!-- TIJARA-CHANGE: PAGE 2 = payment page (Steps 3-5) -->
+                <div id="co-step-payment" class="hidden" style="display: flex; flex-direction: column; gap: 18px;">
 
-                    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;">
-                        <button type="button" id="detect-gps-btn" onclick="detectCustomerGps()" class="btn btn-secondary btn-sm">
-                            <i data-lucide="map-pin" style="width: 15px; height: 15px; color: var(--cyan);"></i>
-                            Detect my location
-                        </button>
-                        <span id="gps-status-label" style="font-size: 0.76rem; color: var(--text-secondary); align-self: center;"></span>
+                    <!-- Price breakdown -->
+                    <div class="surface-card" style="padding: 16px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;">
+                            <h3 style="font-size: 0.95rem; font-weight: 800; color: var(--cyan);">Payment Amount</h3>
+                            <button type="button" onclick="backToCheckoutDelivery()" class="btn btn-ghost btn-sm">&larr; Back</button>
+                        </div>
+                        <div id="co-price-breakdown" style="display: flex; flex-direction: column; gap: 6px; font-size: 0.86rem; color: var(--text-secondary);"></div>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px;">
-                        <div>
-                            <label class="field-label" for="co-city">City *</label>
-                            <input type="text" id="co-city" class="input-field" required value="Jimma" oninput="saveDraftCheckoutState()" />
-                        </div>
-                        <div>
-                            <label class="field-label" for="co-area">Area or Neighborhood *</label>
-                            <input type="text" id="co-area" class="input-field" required placeholder="e.g., Kochi, Ginjo, Mendera" oninput="saveDraftCheckoutState()" />
-                        </div>
-                        <div>
-                            <label class="field-label" for="co-street">Street or Landmark *</label>
-                            <input type="text" id="co-street" class="input-field" required placeholder="Near landmark or street name" oninput="saveDraftCheckoutState()" />
-                        </div>
-                    </div>
-                    <div style="margin-top: 12px;">
-                        <label class="field-label" for="co-instructions">Additional Delivery Instructions</label>
-                        <input type="text" id="co-instructions" class="input-field" placeholder="Gate color, call on arrival, floor, etc." oninput="saveDraftCheckoutState()" />
-                    </div>
-                </div>
+                    <!-- Step 3 -->
+                    <div class="surface-card" style="padding: 16px;">
+                        <h3 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 10px; color: var(--cyan);">Step 3: Payment Method</h3>
 
-                <!-- Step 3 -->
-                <div class="surface-card" style="padding: 16px;">
-                    <h3 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 10px; color: var(--cyan);">Step 3: Payment Method</h3>
-
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;">
-                        <label id="pay-opt-cod" class="surface-elevated" style="padding: 14px; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; border-color: var(--cyan);">
-                            <input type="radio" name="paymentMode" value="COD" checked onchange="handlePaymentModeChange()" style="margin-top: 3px;" />
-                            <div>
-                                <div style="font-size: 0.88rem; font-weight: 800;">OPTION A: PAYMENT ON DELIVERY</div>
-                                <div style="font-size: 0.76rem; color: var(--text-secondary);">Pay when your order arrives in Jimma.</div>
-                            </div>
-                        </label>
-
-                        <label id="pay-opt-prepaid" class="surface-elevated" style="padding: 14px; cursor: pointer; display: flex; align-items: flex-start; gap: 10px;">
-                            <input type="radio" name="paymentMode" value="PREPAID" onchange="handlePaymentModeChange()" style="margin-top: 3px;" />
-                            <div>
-                                <div style="font-size: 0.88rem; font-weight: 800;">OPTION B: PAY FIRST</div>
-                                <div style="font-size: 0.76rem; color: var(--text-secondary);">Transfer via Telebirr or CBE before delivery.</div>
-                            </div>
-                        </label>
-                    </div>
-
-                    <!-- Step 4 -->
-                    <div id="prepaid-details-box" class="hidden surface-elevated" style="padding: 16px; margin-top: 14px; border-color: rgba(0, 213, 255, 0.4);">
-                        <h4 style="font-size: 0.9rem; font-weight: 800; color: var(--cyan); margin-bottom: 10px;">Step 4: Prepaid Account & Payment Proof</h4>
-
-                        <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;">
-                            <button type="button" id="provider-btn-Telebirr" onclick="selectPrepaidProvider('Telebirr')" class="cat-chip active">Telebirr</button>
-                            <button type="button" id="provider-btn-CBE" onclick="selectPrepaidProvider('CBE')" class="cat-chip">Commercial Bank of Ethiopia (CBE)</button>
-                        </div>
-
-                        <div id="account-info-Telebirr" class="surface-card" style="padding: 12px; margin-bottom: 12px;">
-                            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <div style="display: grid; grid-template-columns: 1fr; gap: 10px;">
+                            <!-- TIJARA-CHANGE: Payment on Delivery removed. Pay First is the only option. -->
+                            <label id="pay-opt-prepaid" class="surface-elevated" style="padding: 14px; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; border-color: var(--cyan);">
+                                <input type="radio" name="paymentMode" value="PREPAID" checked onchange="handlePaymentModeChange()" style="margin-top: 3px;" />
                                 <div>
-                                    <div style="font-size: 0.78rem; font-weight: 800; color: var(--cyan);">Telebirr</div>
-                                    <div style="font-size: 0.88rem; font-weight: 800;">Account number: <span id="telebirr-acc-num">0996350347</span></div>
-                                    <div style="font-size: 0.8rem; color: var(--text-secondary);">Account name: Hanif</div>
+                                    <div style="font-size: 0.88rem; font-weight: 800;">PAY FIRST</div>
+                                    <div style="font-size: 0.76rem; color: var(--text-secondary);">Transfer via Telebirr or CBE before delivery.</div>
                                 </div>
-                                <button type="button" onclick="copyText('0996350347', 'Telebirr account copied')" class="btn btn-secondary btn-sm">
-                                    <i data-lucide="copy" style="width: 14px; height: 14px;"></i>
-                                    Copy
-                                </button>
-                            </div>
+                            </label>
                         </div>
 
-                        <div id="account-info-CBE" class="hidden surface-card" style="padding: 12px; margin-bottom: 12px;">
-                            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <!-- Step 4 -->
+                        <div id="prepaid-details-box" class="surface-elevated" style="padding: 16px; margin-top: 14px; border-color: rgba(0, 213, 255, 0.4);">
+                            <h4 style="font-size: 0.9rem; font-weight: 800; color: var(--cyan); margin-bottom: 10px;">Step 4: Prepaid Account & Payment Proof</h4>
+
+                            <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;">
+                                <button type="button" id="provider-btn-Telebirr" onclick="selectPrepaidProvider('Telebirr')" class="cat-chip active">Telebirr</button>
+                                <button type="button" id="provider-btn-CBE" onclick="selectPrepaidProvider('CBE')" class="cat-chip">Commercial Bank of Ethiopia (CBE)</button>
+                            </div>
+
+                            <div id="account-info-Telebirr" class="surface-card" style="padding: 12px; margin-bottom: 12px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                    <div>
+                                        <div style="font-size: 0.78rem; font-weight: 800; color: var(--cyan);">Telebirr</div>
+                                        <div style="font-size: 0.88rem; font-weight: 800;">Account number: <span id="telebirr-acc-num">0996350347</span></div>
+                                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Account name: Hanif</div>
+                                    </div>
+                                    <button type="button" onclick="copyText('0996350347', 'Telebirr account copied')" class="btn btn-secondary btn-sm">
+                                        <i data-lucide="copy" style="width: 14px; height: 14px;"></i>
+                                        Copy
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="account-info-CBE" class="hidden surface-card" style="padding: 12px; margin-bottom: 12px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                    <div>
+                                        <div style="font-size: 0.78rem; font-weight: 800; color: var(--cyan);">Commercial Bank of Ethiopia (CBE)</div>
+                                        <div style="font-size: 0.88rem; font-weight: 800;">Account number: <span id="cbe-acc-num">1000081905847</span></div>
+                                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Account name: Mekdes Yembo</div>
+                                    </div>
+                                    <button type="button" onclick="copyText('1000081905847', 'CBE account copied')" class="btn btn-secondary btn-sm">
+                                        <i data-lucide="copy" style="width: 14px; height: 14px;"></i>
+                                        Copy
+                                    </button>
+                                </div>
+                            </div>
+
+                            <p style="font-size: 0.82rem; font-weight: 700; color: var(--white); margin-bottom: 12px;">
+                                Please transfer <span id="prepaid-transfer-amount" style="color: var(--cyan);"></span> (product price + delivery fee) and upload your payment screenshot below. Payment remains pending until an administrator verifies it.
+                            </p>
+
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px;">
                                 <div>
-                                    <div style="font-size: 0.78rem; font-weight: 800; color: var(--cyan);">Commercial Bank of Ethiopia (CBE)</div>
-                                    <div style="font-size: 0.88rem; font-weight: 800;">Account number: <span id="cbe-acc-num">1000081905847</span></div>
-                                    <div style="font-size: 0.8rem; color: var(--text-secondary);">Account name: Mekdes Yembo</div>
+                                    <label class="field-label" for="co-payment-phone">Sender's Payment Phone Number *</label>
+                                    <input type="tel" id="co-payment-phone" class="input-field" placeholder="+2519XXXXXXXX or 09XXXXXXXX" oninput="saveDraftCheckoutState()" />
                                 </div>
-                                <button type="button" onclick="copyText('1000081905847', 'CBE account copied')" class="btn btn-secondary btn-sm">
-                                    <i data-lucide="copy" style="width: 14px; height: 14px;"></i>
-                                    Copy
-                                </button>
+                                <div>
+                                    <label class="field-label" for="co-tx-ref">Transaction Reference (Optional)</label>
+                                    <input type="text" id="co-tx-ref" class="input-field" placeholder="e.g., FT26335..." oninput="saveDraftCheckoutState()" />
+                                </div>
                             </div>
-                        </div>
 
-                        <p style="font-size: 0.82rem; font-weight: 700; color: var(--white); margin-bottom: 12px;">
-                            Please transfer <span id="prepaid-transfer-amount" style="color: var(--cyan);"></span> and upload your payment screenshot below. Payment remains pending until an administrator verifies it.
-                        </p>
-
-                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px;">
                             <div>
-                                <label class="field-label" for="co-payment-phone">Sender's Payment Phone Number *</label>
-                                <input type="tel" id="co-payment-phone" class="input-field" placeholder="+2519XXXXXXXX or 09XXXXXXXX" oninput="saveDraftCheckoutState()" />
-                            </div>
-                            <div>
-                                <label class="field-label" for="co-tx-ref">Transaction Reference (Optional)</label>
-                                <input type="text" id="co-tx-ref" class="input-field" placeholder="e.g., FT26335..." oninput="saveDraftCheckoutState()" />
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="field-label" for="co-payment-proof">Payment Screenshot (Required for Pay First, max 5 MB) *</label>
-                            <input type="file" id="co-payment-proof" class="input-field" accept="image/jpeg,image/png,image/webp" onchange="handlePaymentProofPreview(this)" />
-                            <div id="co-proof-preview-wrap" class="hidden" style="margin-top: 10px;">
-                                <img id="co-proof-preview-img" src="" alt="Payment proof preview" style="max-height: 160px; border-radius: 10px; border: 1px solid var(--border-subtle);" />
+                                <label class="field-label" for="co-payment-proof">Payment Screenshot (Required for Pay First, max 5 MB) *</label>
+                                <input type="file" id="co-payment-proof" class="input-field" accept="image/jpeg,image/png,image/webp" onchange="handlePaymentProofPreview(this)" />
+                                <div id="co-proof-preview-wrap" class="hidden" style="margin-top: 10px;">
+                                    <img id="co-proof-preview-img" src="" alt="Payment proof preview" style="max-height: 160px; border-radius: 10px; border: 1px solid var(--border-subtle);" />
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Step 5 -->
-                <div class="surface-card" style="padding: 16px;">
-                    <h3 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 10px; color: var(--cyan);">Step 5: Order Summary</h3>
-                    <div id="co-summary-box" style="display: flex; flex-direction: column; gap: 6px; font-size: 0.84rem; color: var(--text-secondary);"></div>
+                    <!-- Step 5 -->
+                    <div class="surface-card" style="padding: 16px;">
+                        <h3 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 10px; color: var(--cyan);">Step 5: Order Summary</h3>
+                        <div id="co-summary-box" style="display: flex; flex-direction: column; gap: 6px; font-size: 0.84rem; color: var(--text-secondary);"></div>
 
-                    <div id="co-upload-progress-wrap" class="hidden" style="margin-top: 12px;">
-                        <div style="display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 700; color: var(--cyan); margin-bottom: 4px;">
-                            <span id="co-upload-status">Uploading payment proof...</span>
-                            <span id="co-upload-pct">0%</span>
+                        <div id="co-upload-progress-wrap" class="hidden" style="margin-top: 12px;">
+                            <div style="display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 700; color: var(--cyan); margin-bottom: 4px;">
+                                <span id="co-upload-status">Uploading payment proof...</span>
+                                <span id="co-upload-pct">0%</span>
+                            </div>
+                            <div class="progress-bar-wrap">
+                                <div id="co-upload-bar" class="progress-bar-fill"></div>
+                            </div>
                         </div>
-                        <div class="progress-bar-wrap">
-                            <div id="co-upload-bar" class="progress-bar-fill"></div>
-                        </div>
+
+                        <div id="co-error-box" class="hidden" style="margin-top: 12px; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #FCA5A5; border-radius: 10px; padding: 10px 12px; font-size: 0.8rem; font-weight: 600;"></div>
+
+                        <button type="submit" id="confirm-order-btn" class="btn btn-primary" style="width: 100%; margin-top: 14px; padding: 13px 20px;">CONFIRM ORDER</button>
                     </div>
-
-                    <div id="co-error-box" class="hidden" style="margin-top: 12px; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #FCA5A5; border-radius: 10px; padding: 10px 12px; font-size: 0.8rem; font-weight: 600;"></div>
-
-                    <button type="submit" id="confirm-order-btn" class="btn btn-primary" style="width: 100%; margin-top: 14px; padding: 13px 20px;">CONFIRM ORDER</button>
                 </div>
             </form>
 
@@ -1000,6 +1025,45 @@
         const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
         const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
         const DRAFT_CHECKOUT_KEY = "tijara_draft_checkout_v1";
+
+        // TIJARA-CHANGE: Jimma City Bajaj delivery fare list (ETB). Fee is ALWAYS read from this table by destination name.
+        const DELIVERY_FEES = {
+            "Merkato": 50,
+            "Sini": 40,
+            "Hermata": 80,
+            "Mantina": 90,
+            "Hermata Mantina": 90,
+            "Hermata Merkato": 80,
+            "Bosa Kitto": 90,
+            "Bosa Addis Ketama": 100,
+            "Ginjo Guduru": 100,
+            "Mendera Kochi": 100,
+            "Awetu Mendera": 90,
+            "Becho Bore": 110,
+            "Seto Semaro": 110,
+            "Jiren": 110,
+            "Ginjo": 100,
+            "Kofe": 110,
+            "Bore": 110,
+            "Ifa Bula": 110,
+            "Hora Gibe": 110,
+            "Kitto": 90,
+            "Ferenj Arada": 80,
+            "Hamle 19": 90,
+            "Hentena": 110,
+            "Hawariyo": 110,
+            "Jiren No. 1": 110,
+            "Jiren No. 2": 110,
+            "Furdisa": 100,
+            "Ginjo Ketema": 100,
+            "Miko": 100,
+            "Reba": 100
+        };
+
+        // TIJARA-CHANGE: returns the fee for a destination, or null if the destination is not in the table
+        function getDeliveryFee(destination) {
+            return Object.prototype.hasOwnProperty.call(DELIVERY_FEES, destination) ? DELIVERY_FEES[destination] : null;
+        }
 
         let app = null;
         let auth = null;
@@ -1764,6 +1828,67 @@
             openCheckoutModal(product, null);
         }
 
+        // TIJARA-CHANGE: fills the destination dropdown from DELIVERY_FEES (runs once)
+        function populateDestinationOptions() {
+            const sel = document.getElementById("co-destination");
+            if (!sel || sel.options.length > 0) return;
+            sel.innerHTML = `<option value="">Select your destination</option>` +
+                Object.keys(DELIVERY_FEES).map(name =>
+                    `<option value="${escapeHtml(name)}">${escapeHtml(name)} — ${DELIVERY_FEES[name]} ETB</option>`
+                ).join("");
+        }
+
+        // TIJARA-CHANGE: shows the fee for the chosen destination under the dropdown
+        function updateDeliveryFeeLabel() {
+            const label = document.getElementById("co-delivery-fee-label");
+            if (!label) return;
+            const dest = document.getElementById("co-destination").value;
+            const fee = getDeliveryFee(dest);
+            label.textContent = fee === null
+                ? "Select a destination to see the delivery fee."
+                : `Delivery fee to ${dest}: ${formatETB(fee)}`;
+        }
+
+        // TIJARA-CHANGE: recalculates immediately when destination changes
+        window.handleDestinationChange = function () {
+            updateDeliveryFeeLabel();
+            updateCheckoutSummary();
+            saveDraftCheckoutState();
+        };
+
+        // TIJARA-CHANGE: page 1 -> page 2 (validates delivery details first)
+        window.goToCheckoutPayment = function () {
+            const name = document.getElementById("co-customer-name").value.trim();
+            const phone = normalizeEthiopianPhone(document.getElementById("co-customer-phone").value.trim());
+            const destination = document.getElementById("co-destination").value;
+            const city = document.getElementById("co-city").value.trim();
+            const area = document.getElementById("co-area").value.trim();
+            const street = document.getElementById("co-street").value.trim();
+            const altRaw = document.getElementById("co-alt-phone").value.trim();
+
+            if (name.length < 2) return showToast("Please enter your full name.", "error");
+            if (!phone) return showToast("Please enter a valid phone number.", "error");
+            if (getDeliveryFee(destination) === null) return showToast("Please select your delivery destination.", "error");
+            if (!city || !area || !street) return showToast("Please enter your city, area/neighborhood, and street/landmark.", "error");
+            if (altRaw && !normalizeEthiopianPhone(altRaw)) return showToast("Alternative contact phone is not valid.", "error");
+
+            updateCheckoutSummary();
+            saveDraftCheckoutState();
+            document.getElementById("co-step-delivery").classList.add("hidden");
+            document.getElementById("co-step-payment").classList.remove("hidden");
+            const panel = document.querySelector("#checkout-modal .modal-panel");
+            if (panel) panel.scrollTop = 0;
+            lucide.createIcons();
+        };
+
+        // TIJARA-CHANGE: page 2 -> page 1
+        window.backToCheckoutDelivery = function () {
+            document.getElementById("co-step-payment").classList.add("hidden");
+            document.getElementById("co-step-delivery").classList.remove("hidden");
+            const panel = document.querySelector("#checkout-modal .modal-panel");
+            if (panel) panel.scrollTop = 0;
+        };
+
         function openCheckoutModal(product, draftData = null) {
             state.checkoutProduct = product;
             state.checkoutQty = draftData?.quantity ? Math.max(1, Number(draftData.quantity)) : 1;
@@ -1778,6 +1903,10 @@
             document.getElementById("co-error-box").classList.add("hidden");
             document.getElementById("co-upload-progress-wrap").classList.add("hidden");
 
+            // TIJARA-CHANGE: always start on the delivery page
+            document.getElementById("co-step-payment").classList.add("hidden");
+            document.getElementById("co-step-delivery").classList.remove("hidden");
+
             document.getElementById("co-product-img").src = product.images?.[0] || "";
             document.getElementById("co-product-title").textContent = product.title;
             document.getElementById("co-unit-price-label").textContent = formatETB(product.price);
@@ -1785,6 +1914,12 @@
 
             document.getElementById("co-customer-name").value = draftData?.customerName || state.userProfile?.fullName || "";
             document.getElementById("co-customer-phone").value = draftData?.customerPhone || state.userProfile?.phoneNumber || "";
+
+            // TIJARA-CHANGE: destination + alternative contact restored from draft
+            populateDestinationOptions();
+            document.getElementById("co-destination").value = (draftData?.destination && getDeliveryFee(draftData.destination) !== null) ? draftData.destination : "";
+            updateDeliveryFeeLabel();
+            document.getElementById("co-alt-phone").value = draftData?.alternativePhone || "";
 
             document.getElementById("co-city").value = draftData?.city || "Jimma";
             document.getElementById("co-area").value = draftData?.area || "";
@@ -1798,8 +1933,8 @@
                 gpsLabel.textContent = "";
             }
 
-            const mode = draftData?.paymentMode || "COD";
-            document.querySelectorAll('input[name="paymentMode"]').forEach(r => { r.checked = r.value === mode; });
+            // TIJARA-CHANGE: Pay First is the only payment mode
+            document.querySelectorAll('input[name="paymentMode"]').forEach(r => { r.checked = r.value === "PREPAID"; });
             handlePaymentModeChange();
             selectPrepaidProvider(state.prepaidProvider);
 
@@ -1856,21 +1991,8 @@
             );
         };
 
+        // TIJARA-CHANGE: Payment on Delivery removed. Only Pay First exists, so there is nothing to toggle.
         window.handlePaymentModeChange = function () {
-            const mode = document.querySelector('input[name="paymentMode"]:checked')?.value || "COD";
-            const prepaidBox = document.getElementById("prepaid-details-box");
-            const codCard = document.getElementById("pay-opt-cod");
-            const preCard = document.getElementById("pay-opt-prepaid");
-
-            if (mode === "PREPAID") {
-                prepaidBox.classList.remove("hidden");
-                preCard.style.borderColor = "var(--cyan)";
-                codCard.style.borderColor = "var(--border-subtle)";
-            } else {
-                prepaidBox.classList.add("hidden");
-                codCard.style.borderColor = "var(--cyan)";
-                preCard.style.borderColor = "var(--border-subtle)";
-            }
             updateCheckoutSummary();
             saveDraftCheckoutState();
         };
@@ -1910,26 +2032,45 @@
         function updateCheckoutSummary() {
             if (!state.checkoutProduct) return;
             const unitPrice = Number(state.checkoutProduct.price) || 0;
-            const totalPrice = unitPrice * state.checkoutQty;
+            // TIJARA-CHANGE: product subtotal + delivery fee (from fare table) = total
+            const productSubtotal = unitPrice * state.checkoutQty;
+            const destination = document.getElementById("co-destination").value;
+            const deliveryFee = getDeliveryFee(destination);
+            const feeValue = deliveryFee === null ? 0 : deliveryFee;
+            const totalPrice = productSubtotal + feeValue;
             const customerName = document.getElementById("co-customer-name").value.trim() || "-";
             const customerPhone = document.getElementById("co-customer-phone").value.trim() || "-";
             const city = document.getElementById("co-city").value.trim() || "Jimma";
             const area = document.getElementById("co-area").value.trim();
             const street = document.getElementById("co-street").value.trim();
             const instructions = document.getElementById("co-instructions").value.trim();
-            const mode = document.querySelector('input[name="paymentMode"]:checked')?.value || "COD";
-            const paymentLabel = mode === "COD" ? "Payment on Delivery (COD)" : `Pay First (${state.prepaidProvider})`;
+            const paymentLabel = `Pay First (${state.prepaidProvider})`;
 
-            const locParts = [street, area, city].filter(Boolean);
+            const locParts = [street, area, destination, city].filter(Boolean);
             const locText = locParts.length > 0 ? locParts.join(", ") : "Jimma";
 
             const prepaidAmtEl = document.getElementById("prepaid-transfer-amount");
             if (prepaidAmtEl) prepaidAmtEl.textContent = formatETB(totalPrice);
 
+            // TIJARA-CHANGE: clear price breakdown on the payment page
+            const breakdownEl = document.getElementById("co-price-breakdown");
+            if (breakdownEl) {
+                breakdownEl.innerHTML = `
+                    <div style="display: flex; justify-content: space-between;"><span>Product price${state.checkoutQty > 1 ? ` (${formatETB(unitPrice)} x ${state.checkoutQty})` : ""}:</span><strong style="color: #FFFFFF;">${escapeHtml(formatETB(productSubtotal))}</strong></div>
+                    <div style="display: flex; justify-content: space-between;"><span>Delivery fee${destination ? ` (${escapeHtml(destination)})` : ""}:</span><strong style="color: #FFFFFF;">${escapeHtml(formatETB(feeValue))}</strong></div>
+                    <div style="display: flex; justify-content: space-between; font-size: 1.05rem; padding-top: 6px; border-top: 1px solid var(--border-subtle);">
+                        <span style="color: #FFFFFF; font-weight: 800;">Total to pay:</span><strong style="color: var(--cyan);">${escapeHtml(formatETB(totalPrice))}</strong>
+                    </div>
+                `;
+            }
+
             document.getElementById("co-summary-box").innerHTML = `
                 <div style="display: flex; justify-content: space-between;"><span>Product:</span><strong style="color: #FFFFFF;">${escapeHtml(state.checkoutProduct.title)}</strong></div>
                 <div style="display: flex; justify-content: space-between;"><span>Quantity:</span><strong style="color: #FFFFFF;">${state.checkoutQty}</strong></div>
                 <div style="display: flex; justify-content: space-between;"><span>Unit Price:</span><strong style="color: #FFFFFF;">${escapeHtml(formatETB(unitPrice))}</strong></div>
+                <div style="display: flex; justify-content: space-between;"><span>Product Price:</span><strong style="color: #FFFFFF;">${escapeHtml(formatETB(productSubtotal))}</strong></div>
+                <div style="display: flex; justify-content: space-between;"><span>Destination:</span><strong style="color: #FFFFFF;">${escapeHtml(destination || "-")}</strong></div>
+                <div style="display: flex; justify-content: space-between;"><span>Delivery Fee:</span><strong style="color: #FFFFFF;">${escapeHtml(formatETB(feeValue))}</strong></div>
                 <div style="display: flex; justify-content: space-between; font-size: 0.95rem; padding-top: 4px; border-top: 1px solid var(--border-subtle);">
                     <span>Total Amount:</span><strong style="color: var(--cyan);">${escapeHtml(formatETB(totalPrice))}</strong>
                 </div>
@@ -1945,7 +2086,6 @@
 
         function saveDraftCheckoutState() {
             if (!state.checkoutProduct) return;
-            const mode = document.querySelector('input[name="paymentMode"]:checked')?.value || "COD";
             const draft = {
                 productId: state.checkoutProduct.id,
                 productTitle: state.checkoutProduct.title,
@@ -1958,9 +2098,11 @@
                 area: document.getElementById("co-area").value,
                 street: document.getElementById("co-street").value,
                 instructions: document.getElementById("co-instructions").value,
+                destination: document.getElementById("co-destination").value, // TIJARA-CHANGE
+                alternativePhone: document.getElementById("co-alt-phone").value, // TIJARA-CHANGE
                 latitude: state.checkoutLat,
                 longitude: state.checkoutLng,
-                paymentMode: mode,
+                paymentMode: "PREPAID", // TIJARA-CHANGE: Pay First only
                 prepaidProvider: state.prepaidProvider,
                 paymentPhone: document.getElementById("co-payment-phone").value,
                 transactionReference: document.getElementById("co-tx-ref").value,
@@ -2084,24 +2226,32 @@
             const street = document.getElementById("co-street").value.trim();
             const instructions = document.getElementById("co-instructions").value.trim();
 
+            // TIJARA-CHANGE: destination must be one of the listed zones; fee is read from DELIVERY_FEES, never from the page
+            const deliveryDestination = document.getElementById("co-destination").value;
+            const deliveryFee = getDeliveryFee(deliveryDestination);
+            const altPhoneRaw = document.getElementById("co-alt-phone").value.trim();
+            const normalizedAltPhone = altPhoneRaw ? normalizeEthiopianPhone(altPhoneRaw) : "";
+
             if (!customerName || customerName.length < 2) return showErr("Please enter your full name.");
             if (!normalizedCustomerPhone) return showErr("Please enter a valid customer phone number.");
+            if (deliveryFee === null) return showErr("Please select a valid delivery destination.");
             if (!city || !area || !street) return showErr("Please enter your city, area/neighborhood, and street/landmark.");
+            if (altPhoneRaw && !normalizedAltPhone) return showErr("Alternative contact phone is not valid.");
 
             const qty = Math.max(1, Number(state.checkoutQty) || 1);
-            const unitPrice = Number(state.checkoutProduct.price) || 0;
+            let unitPrice = Number(state.checkoutProduct.price) || 0;
             if (unitPrice <= 0) return showErr("Invalid product price.");
-            const totalPrice = unitPrice * qty;
+            let productSubtotal = unitPrice * qty;
+            let totalPrice = productSubtotal + deliveryFee;
 
-            const mode = document.querySelector('input[name="paymentMode"]:checked')?.value || "COD";
-            let paymentMethod = "COD";
+            // TIJARA-CHANGE: Pay First is the only payment mode
+            let paymentMethod = state.prepaidProvider === "CBE" ? "CBE" : "Telebirr";
             let paymentPhone = "";
             let transactionReference = "";
             let paymentProofUrl = "";
-            let paymentStatus = "Unpaid on Delivery";
+            let paymentStatus = "Pending Verification";
 
-            if (mode === "PREPAID") {
-                paymentMethod = state.prepaidProvider === "CBE" ? "CBE" : "Telebirr";
+            {
                 const normPayPhone = normalizeEthiopianPhone(document.getElementById("co-payment-phone").value.trim());
                 transactionReference = document.getElementById("co-tx-ref").value.trim();
 
@@ -2111,7 +2261,6 @@
                 if (fileErr) return showErr(fileErr);
 
                 paymentPhone = normPayPhone;
-                paymentStatus = "Pending Verification";
             }
 
             state.isSubmittingOrder = true;
@@ -2120,7 +2269,29 @@
             confirmBtn.textContent = "Processing Order...";
 
             try {
-                if (mode === "PREPAID" && state.paymentProofFile) {
+                // TIJARA-CHANGE: re-read the product price from Firestore right before saving, so the saved total
+                // is computed from the stored price + the fare table (not from values shown/edited in the browser)
+                try {
+                    const priceSnap = await getDoc(doc(db, "products", state.checkoutProduct.id));
+                    if (priceSnap.exists()) {
+                        const pd = priceSnap.data() || {};
+                        if (String(pd.status || "active").toLowerCase() !== "active") {
+                            throw new Error("This product is no longer available.");
+                        }
+                        const livePrice = Number(pd.price) || 0;
+                        if (livePrice <= 0) throw new Error("Invalid product price.");
+                        unitPrice = livePrice;
+                    }
+                } catch (verifyErr) {
+                    if (verifyErr && verifyErr.message && !String(verifyErr.code || "").startsWith("permission") && verifyErr.message.indexOf("Missing or insufficient") === -1 && verifyErr.message.indexOf("offline") === -1) {
+                        throw verifyErr;
+                    }
+                    throw new Error("Could not verify the product price. Please check your connection and try again.");
+                }
+                productSubtotal = unitPrice * qty;
+                totalPrice = productSubtotal + deliveryFee;
+
+                {
                     const progWrap = document.getElementById("co-upload-progress-wrap");
                     const progBar = document.getElementById("co-upload-bar");
                     const progPct = document.getElementById("co-upload-pct");
@@ -2142,7 +2313,8 @@
                 await saveOrUpdateUserProfile(state.currentUser.uid, customerName, normalizedCustomerPhone);
 
                 const orderId = generateId("ORD");
-                const deliveryLocationStr = [street, area, city, instructions ? `(${instructions})` : ""].filter(Boolean).join(", ");
+                // TIJARA-CHANGE: destination included in the location text so the admin page shows it even before it reads the new fields
+                const deliveryLocationStr = [street, area, deliveryDestination, city, instructions ? `(${instructions})` : ""].filter(Boolean).join(", ");
 
                 const orderDoc = {
                     orderId,
@@ -2154,12 +2326,16 @@
                     productImage: state.checkoutProduct.images?.[0] || "",
                     quantity: qty,
                     unitPrice,
-                    totalPrice,
+                    productSubtotal,        // TIJARA-CHANGE: product price x quantity
+                    deliveryDestination,    // TIJARA-CHANGE
+                    deliveryFee,            // TIJARA-CHANGE
+                    totalPrice,             // TIJARA-CHANGE: now = productSubtotal + deliveryFee (final amount to pay)
                     deliveryLocation: deliveryLocationStr,
                     deliveryCity: city,
                     deliveryArea: area,
                     deliveryStreet: street,
                     deliveryInstructions: instructions,
+                    alternativePhone: normalizedAltPhone, // TIJARA-CHANGE
                     latitude: state.checkoutLat,
                     longitude: state.checkoutLng,
                     paymentMethod,
@@ -2178,7 +2354,7 @@
                     notificationId: generateId("NOTIF"),
                     userId: state.currentUser.uid,
                     title: "Order Placed",
-                    message: `Your order ${orderId} for ${state.checkoutProduct.title} (${formatETB(totalPrice)}) is now Pending.`,
+                    message: `Your order ${orderId} for ${state.checkoutProduct.title} (${formatETB(totalPrice)} incl. ${formatETB(deliveryFee)} delivery) is now Pending.`,
                     type: "order",
                     relatedId: orderId,
                     isRead: false,
@@ -2654,6 +2830,7 @@
             syncResponsiveChrome();
             updateNetworkBanner();
             renderCategoryStrip();
+            populateDestinationOptions(); // TIJARA-CHANGE
             subscribeToProducts();
             checkAndRenderIncompleteCheckoutCard();
             lucide.createIcons();
